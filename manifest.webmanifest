@@ -1,0 +1,26 @@
+{
+  "name": "Lịch Công Tác Pro",
+  "short_name": "Lịch Công Tác",
+  "description": "Lịch công tác tuần/tháng chuẩn Apple Pro — ngoại tuyến trên iPhone/iPad, xuất Word, PDF, ảnh PNG gửi Zalo và Lịch iPhone (.ics).",
+  "lang": "vi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
