@@ -1,14 +1,14 @@
 {
-  "name": "Lịch Công Tác Pro",
+  "name": "Lịch Công Tác – Quản Lý Tuần",
   "short_name": "Lịch Công Tác",
-  "description": "Lịch công tác tuần/tháng chuẩn Apple Pro — ngoại tuyến trên iPhone/iPad, xuất Word, PDF, ảnh PNG gửi Zalo và Lịch iPhone (.ics).",
+  "description": "Ứng dụng quản lý lịch công tác theo thứ trong tuần, chuẩn biểu mẫu 8 cột (PC & iPhone/iPad ngoại tuyến).",
   "lang": "vi",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#0b1220",
-  "theme_color": "#0b1220",
+  "background_color": "#f5f5f7",
+  "theme_color": "#0071e3",
   "icons": [
     {
       "src": "icon-192.png",
