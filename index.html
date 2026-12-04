@@ -11,22 +11,22 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<title>Lịch Công Tác Tuần</title>
+<title>Lịch Công Tác Tuần – Theo Thứ</title>
 <style>
 :root{
-  --bg:#f5f5f7;--surface:#ffffff;--surface-2:#f2f2f7;--glass:rgba(255,255,255,0.86);
-  --ink:#1d1d1f;--muted:#6e6e73;--line:rgba(0,0,0,0.09);--line-strong:rgba(0,0,0,0.16);
-  --accent:#0071e3;--accent-soft:rgba(0,113,227,0.11);
+  --bg:#f5f5f7;--surface:#ffffff;--surface-2:#f2f2f7;--glass:rgba(255,255,255,0.88);
+  --ink:#1d1d1f;--muted:#6e6e73;--line:rgba(0,0,0,0.10);--line-strong:rgba(0,0,0,0.18);
+  --accent:#0071e3;--accent-soft:rgba(0,113,227,0.10);
   --success:#248a3d;--success-soft:rgba(36,138,61,0.12);
-  --warn:#c96900;--warn-soft:rgba(245,158,11,0.14);
-  --danger:#c81e1e;--danger-soft:rgba(200,30,30,0.10);
+  --warn:#c96900;--warn-soft:rgba(245,158,11,0.13);
+  --danger:#c81e1e;--danger-soft:rgba(200,30,30,0.09);
   --shadow-sm:0 1px 3px rgba(0,0,0,0.05);
   --shadow-md:0 10px 28px rgba(0,0,0,0.07),0 1px 3px rgba(0,0,0,0.04);
   --radius-xl:20px;--radius-lg:14px;--radius-md:10px;
 }
 html[data-theme="dark"]{
-  --bg:#000000;--surface:#161618;--surface-2:#242426;--glass:rgba(22,22,24,0.86);
-  --ink:#f5f5f7;--muted:#98989d;--line:rgba(255,255,255,0.10);--line-strong:rgba(255,255,255,0.18);
+  --bg:#000000;--surface:#161618;--surface-2:#242426;--glass:rgba(22,22,24,0.88);
+  --ink:#f5f5f7;--muted:#98989d;--line:rgba(255,255,255,0.11);--line-strong:rgba(255,255,255,0.20);
   --accent:#0a84ff;--accent-soft:rgba(10,132,255,0.18);
   --success:#30d158;--success-soft:rgba(48,209,88,0.16);
   --warn:#ff9f0a;--warn-soft:rgba(255,159,10,0.18);
@@ -37,7 +37,7 @@ html[data-theme="dark"]{
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
-  margin:0 auto;max-width:1320px;background:var(--bg);color:var(--ink);
+  margin:0 auto;max-width:1420px;background:var(--bg);color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size:15px;line-height:1.45;
   padding-top:max(10px,env(safe-area-inset-top));
@@ -65,7 +65,7 @@ button:active{transform:scale(0.98)}
   display:flex;align-items:center;justify-content:center;
   box-shadow:0 3px 10px rgba(10,132,255,0.28);
 }
-.brand h1{margin:0;font-size:1.25rem;font-weight:750;letter-spacing:-0.02em}
+.brand h1{margin:0;font-size:1.22rem;font-weight:750;letter-spacing:-0.02em}
 .sub-date{font-size:0.82rem;color:var(--muted);margin-top:2px}
 .head-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 .icon-btn{
@@ -74,7 +74,6 @@ button:active{transform:scale(0.98)}
   font-size:0.82rem;font-weight:650;display:inline-flex;align-items:center;gap:5px;
 }
 .icon-btn:hover{border-color:var(--accent);color:var(--accent)}
-.icon-btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
 
 /* Tabs */
 .tabs{
@@ -104,13 +103,22 @@ button:active{transform:scale(0.98)}
   flex:1 1 260px;min-height:38px;padding:7px 12px;border-radius:10px;
   border:1px solid var(--line-strong);background:var(--surface-2);font-size:15px;
 }
-.filter-pills{display:flex;gap:6px;flex-wrap:wrap}
+.filter-pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .filter-btn{
   min-height:32px;padding:4px 12px;border-radius:999px;
   border:1px solid var(--line-strong);background:transparent;color:var(--muted);
   font-size:0.8rem;font-weight:650;
 }
 .filter-btn.active{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.mode-toggle{
+  display:inline-flex;background:var(--surface-2);border:1px solid var(--line);
+  border-radius:999px;padding:2px;gap:2px;
+}
+.mode-toggle button{
+  border:0;background:transparent;padding:4px 10px;border-radius:999px;
+  font-size:0.78rem;font-weight:650;color:var(--muted);
+}
+.mode-toggle button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,0.1)}
 
 /* Tools Drawer */
 .drawer{
@@ -118,7 +126,7 @@ button:active{transform:scale(0.98)}
   padding:14px;margin-bottom:12px;box-shadow:var(--shadow-md);
   display:grid;gap:12px;
 }
-.drawer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:8px}
+.drawer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
 .drawer-grid button,.drawer-grid label{
   min-height:42px;padding:8px 12px;border-radius:11px;
   border:1px solid var(--line-strong);background:var(--surface-2);
@@ -126,10 +134,10 @@ button:active{transform:scale(0.98)}
 }
 .drawer-grid button:hover,.drawer-grid label:hover{border-color:var(--accent);color:var(--accent)}
 
-/* Week Card */
+/* Week Card — ONE unified table per week with THỨ / NGÀY column */
 .week-card{
   background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-xl);
-  margin-bottom:18px;box-shadow:var(--shadow-md);overflow:hidden;
+  margin-bottom:20px;box-shadow:var(--shadow-md);overflow:hidden;
 }
 .week-head{
   background:var(--surface-2);border-bottom:1px solid var(--line);
@@ -138,8 +146,8 @@ button:active{transform:scale(0.98)}
 .week-title-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .week-dot{width:10px;height:10px;border-radius:999px;display:inline-block}
 .week-name-input{
-  border:1px solid transparent;background:transparent;font-weight:750;font-size:0.98rem;
-  padding:2px 6px;border-radius:7px;width:210px;max-width:60vw;
+  border:1px solid transparent;background:transparent;font-weight:750;font-size:1rem;
+  padding:2px 6px;border-radius:7px;width:185px;max-width:55vw;
 }
 .week-name-input:hover,.week-name-input:focus{border-color:var(--line-strong);background:var(--surface)}
 .week-range-text{font-size:0.84rem;color:var(--muted);font-weight:600}
@@ -152,56 +160,58 @@ button:active{transform:scale(0.98)}
 .mini-btn:hover{border-color:var(--accent);color:var(--accent)}
 .mini-btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
 
-/* Day Table inside Week */
 .week-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-.day-block{border-top:2px solid var(--line-strong)}
-.day-block:first-child{border-top:0}
-.day-block.is-today{outline:2.5px solid var(--accent);outline-offset:-2px}
-.day-bar{
-  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
-  padding:9px 12px;background:var(--surface);border-bottom:1px solid var(--line);
-}
-.day-block.is-today .day-bar{background:var(--accent-soft)}
-.day-block.is-general .day-bar{background:var(--warn-soft)}
-.day-label{font-weight:750;font-size:0.94rem;display:flex;align-items:center;gap:7px}
-.today-pill{
-  padding:2px 8px;border-radius:999px;background:var(--accent);color:#fff;
-  font-size:0.68rem;font-weight:800;letter-spacing:.04em;
-}
-.gen-pill{
-  padding:2px 8px;border-radius:999px;background:var(--warn);color:#fff;
-  font-size:0.68rem;font-weight:800;
-}
-
-table.lct-table{width:100%;min-width:980px;border-collapse:collapse;table-layout:fixed}
+table.lct-table{width:100%;min-width:1080px;border-collapse:collapse;table-layout:fixed}
 table.lct-table th,table.lct-table td{
   border:1px solid var(--line);padding:6px;vertical-align:top;
 }
 table.lct-table th{
   background:var(--surface-2);color:var(--muted);
   font-size:0.72rem;font-weight:750;text-transform:uppercase;text-align:center;line-height:1.3;
+  padding:9px 5px;
 }
+table.lct-table td.day-col{
+  text-align:center;vertical-align:middle;background:var(--surface);
+  border-right:1.5px solid var(--line-strong);padding:8px 6px;
+}
+table.lct-table td.day-col.is-general{background:var(--warn-soft)}
+table.lct-table td.day-col.is-today{background:var(--accent-soft);box-shadow:inset 4px 0 0 var(--accent)}
+.day-name-txt{font-weight:800;font-size:0.88rem;color:var(--ink)}
+.day-date-txt{font-size:0.8rem;font-weight:700;color:var(--accent);margin-top:2px}
+.day-col.is-general .day-date-txt{color:var(--warn)}
+.today-tag{
+  display:inline-block;margin-bottom:3px;padding:1px 7px;border-radius:999px;
+  background:var(--accent);color:#fff;font-size:0.64rem;font-weight:800;letter-spacing:.04em;
+}
+.add-day-row-btn{
+  margin-top:6px;padding:3px 8px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--surface);
+  font-size:0.72rem;font-weight:700;color:var(--ink);
+}
+.add-day-row-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+table.lct-table tr.day-first td{border-top:2px solid var(--line-strong)}
 table.lct-table td.stt-col{
-  text-align:center;font-weight:700;color:var(--muted);vertical-align:middle;font-size:0.84rem;
+  text-align:center;font-weight:700;color:var(--muted);vertical-align:middle;font-size:0.82rem;
 }
 table.lct-table textarea,table.lct-table input.cell-in{
   width:100%;border:0;background:transparent;color:var(--ink);
-  font-size:0.88rem;line-height:1.4;padding:3px 4px;border-radius:6px;resize:vertical;
+  font-size:0.87rem;line-height:1.4;padding:3px 4px;border-radius:6px;resize:vertical;
 }
-table.lct-table textarea{min-height:48px}
+table.lct-table textarea{min-height:46px}
 table.lct-table textarea:focus,table.lct-table input.cell-in:focus{
   background:var(--surface-2);outline:1.5px solid var(--accent);
 }
 tr.row-urgent textarea,tr.row-urgent input.cell-in{color:var(--danger);font-weight:650}
-tr.row-urgent{background:var(--danger-soft)}
+tr.row-urgent td:not(.day-col){background:var(--danger-soft)}
 tr.row-done textarea,tr.row-done input.cell-in{text-decoration:line-through;opacity:.5}
 tr.row-hidden{display:none!important}
 
-.row-tools{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:3px 2px}
+.row-tools{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:3px 2px 0}
 .row-tools button{
-  min-height:26px;padding:2px 8px;border-radius:999px;
+  min-height:24px;padding:2px 7px;border-radius:999px;
   border:1px solid var(--line-strong);background:var(--surface-2);
-  font-size:0.72rem;font-weight:650;
+  font-size:0.7rem;font-weight:650;
 }
 .row-tools button.is-done{background:var(--success-soft);color:var(--success);border-color:rgba(36,138,61,0.35)}
 .row-tools button.is-urgent{background:var(--danger-soft);color:var(--danger);border-color:rgba(200,30,30,0.35)}
@@ -220,28 +230,26 @@ tr.row-hidden{display:none!important}
 .m-cell .m-prev{font-size:0.72rem;color:var(--muted);overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
 
 /* Stats View */
-.stats-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
+.stats-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
 .stat-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
 .stat-card strong{display:block;font-size:1.7rem;color:var(--accent)}
 
-/* Print / Official Preview */
+/* Print View */
 .print-paper{
-  background:#fff;color:#000;padding:18px;border:1px solid #cbd5e1;border-radius:12px;
-  font-family:"Times New Roman",serif;overflow-x:auto;
+  background:#fff;color:#000;padding:14px;font-family:"Times New Roman",serif;
 }
 .print-paper h2{margin:0 0 4px;text-align:center;font-size:15pt;font-weight:bold;text-transform:uppercase}
-.print-paper .p-range{text-align:center;font-size:12.5pt;margin-bottom:12px}
-.print-table{width:100%;border-collapse:collapse;font-size:11.5pt;color:#000}
-.print-table th,.print-table td{border:1px solid #000;padding:5px 6px;vertical-align:middle}
-.print-table th{text-align:center;font-weight:bold;background:#f8fafc}
-.print-table tr.p-urgent td{color:#c00000}
-.print-table tr.p-day-sep td{background:#f1f5f9;font-weight:bold;text-align:left}
+.print-paper .p-range{text-align:center;font-size:12pt;margin-bottom:10px}
+.print-table{width:100%;border-collapse:collapse;font-size:10.5pt;color:#000;table-layout:fixed}
+.print-table th,.print-table td{border:1px solid #000;padding:4px 5px;vertical-align:middle;overflow-wrap:anywhere}
+.print-table th{text-align:center;font-weight:bold;background:#f4f6f9}
+.print-table td.p-day{text-align:center;font-weight:bold;background:#fafafa}
+.print-table tr.p-urgent td:not(.p-day){color:#c00000}
 
 /* Floating Quick Nav */
 .quick-nav{
   position:fixed;right:max(14px,env(safe-area-inset-right));
-  bottom:calc(16px + env(safe-area-inset-bottom));z-index:200;
-  display:flex;gap:8px;
+  bottom:calc(16px + env(safe-area-inset-bottom));z-index:200;display:flex;gap:8px;
 }
 .quick-nav button{
   height:40px;padding:0 14px;border-radius:999px;
@@ -258,14 +266,12 @@ tr.row-hidden{display:none!important}
   border-radius:999px;font-size:0.84rem;font-weight:650;display:none;max-width:92vw;text-align:center;
 }
 
-@page{size:A4 landscape;margin:10mm}
+@page{size:A4 landscape;margin:9mm}
 @media print{
   body>*:not(#printRoot){display:none!important}
   #printRoot{display:block!important}
-  .print-paper{border:0;padding:0;overflow:visible}
-  .print-table{font-size:10.5pt}
-  .print-table th{background:#fff!important}
-  .print-table tr.p-day-sep td{background:#f5f5f5!important}
+  .print-paper{padding:0}
+  .print-table tr{break-inside:avoid;page-break-inside:avoid}
 }
 </style>
 </head>
@@ -288,13 +294,14 @@ tr.row-hidden{display:none!important}
 </header>
 
 <section id="toolsDrawer" class="drawer hidden">
-  <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
     <label style="font-size:0.84rem;font-weight:700">Năm học:
       <input type="text" id="schoolYearInput" value="2026 - 2027" style="margin-left:6px;padding:6px 10px;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface-2);width:130px;font-weight:700">
     </label>
-    <span style="font-size:0.8rem;color:var(--muted)">(Tự động hiển thị trên tiêu đề khi xuất ảnh PNG, Word và bản in)</span>
+    <span style="font-size:0.8rem;color:var(--muted)">(Tự hiện trên tiêu đề khi xuất ảnh Zalo, Word và In/PDF)</span>
   </div>
   <div class="drawer-grid">
+    <button type="button" id="loadSampleBtn">📌 Nạp mẫu Tuần 12 (23/11–28/11)</button>
     <button type="button" id="backupBtn">⬇ Sao lưu dữ liệu (JSON)</button>
     <label for="restoreInput">⬆ Khôi phục từ JSON</label>
     <input type="file" id="restoreInput" accept=".json,application/json" style="display:none">
@@ -316,9 +323,13 @@ tr.row-hidden{display:none!important}
   <div class="search-row">
     <input type="search" id="searchInput" class="search-input" placeholder="Tìm nội dung, người chỉ đạo, người phụ trách, sản phẩm…">
     <div class="filter-pills">
+      <div class="mode-toggle" role="group" aria-label="Số ngày trong tuần">
+        <button type="button" data-days="6" class="active">T2 – T7</button>
+        <button type="button" data-days="7">T2 – CN</button>
+      </div>
       <button type="button" class="filter-btn active" data-f="all">Tất cả</button>
       <button type="button" class="filter-btn" data-f="pending">Chưa xong</button>
-      <button type="button" class="filter-btn" data-f="urgent">Chữ đỏ / Quan trọng</button>
+      <button type="button" class="filter-btn" data-f="urgent">Chữ đỏ</button>
     </div>
   </div>
 </section>
@@ -340,9 +351,9 @@ tr.row-hidden{display:none!important}
 'use strict';
 
 const STORE_KEY = 'lct_truonghoc_v4_data';
+const SAMPLE_W12 = {"W_2026-11-23": [{"c": ["- Học văn hoá theo PCCM và TKB mới.\n- Ngày 23/11 K11 và K10 trường chính nghỉ, dạy bù vào ngày 28/11.\n- Ngày 24/11 toàn trường nghỉ theo kế hoạch.", "Cả tuần", "BGH", "Tổ trưởng CMNV", "CBGVNV HS", "Tiết/môn/bài dạy", ""], "done": false, "urgent": false}, {"c": ["Tiếp tục sửa chữa CSVC chăm sóc cảnh quan.", "Cả tuần", "BGH", "Theo phân công", "Theo phân công", "Hồ sơ, kết quả thực tế", ""], "done": false, "urgent": false}, {"c": ["Tiếp tục bồi dưỡng HSG, chuẩn bị tham gia tài năng TA, phụ đạo HS tại phân hiệu.", "Cả tuần", "BGH", "TTCM", "GV liên quan", "Tiết/bài dạy", ""], "done": false, "urgent": false}, {"c": ["Rà soát điều chỉnh dự toán 2026.", "21/11", "BGH", "Đào Duy Lực", "Hồng KT", "Hồ sơ, số liệu", ""], "done": false, "urgent": false}], "2026-11-23": [{"c": ["Tham gia bài viết kỉ yếu hội thảo về văn hoá sử dụng AI của Sở", "23/11", "BGH", "Huỳnh Văn Tâm", "", "Bài viết", ""], "done": false, "urgent": false}, {"c": ["Lập hướng dẫn nâng bậc lương trước thời hạn năm 2026.", "23/11", "BCH ĐU, BGH", "Đào Duy Lực", "Văn thư", "Văn bản hướng dẫn", ""], "done": false, "urgent": true}], "2026-11-24": [{"c": ["Lập kế hoạch về cải tiến chất lượng giáo dục năm học 2026-2027, Quyết định thành lập hội đồng tự đánh giá, phân công nhiệm vụ.", "24/11", "BGH", "Nguyễn Vĩnh Thái", "CBGVNV liên quan", "Quyết định, kế hoạch", ""], "done": false, "urgent": false}, {"c": ["Kế hoạch bình đẳng giới theo CV 8286", "24/11", "BGH", "Theo kế hoạch", "Theo kế hoạch", "Kế hoạch", ""], "done": false, "urgent": false}], "2026-11-25": [{"c": ["Báo cáo các hoạt động hưởng ứng ngày pháp luật Việt Nam CV 4808.", "25/11", "BGH", "Tô Quốc An", "GVNV liên quan", "Báo cáo nộp sở", ""], "done": false, "urgent": false}, {"c": ["Thanh toán các khoản chi cho các hoạt động văn hoá năm 2026.", "25/11", "BGH", "Tô Quốc An", "Kế toán, GVNVHS liên quan", "Hồ sơ quyết toán", ""], "done": false, "urgent": false}, {"c": ["Báo cáo kết quả hỗ trợ gạo CV 8465", "25/11", "BGH", "Nguyễn T.Thanh Bình", "Hồng KT, GVCN liên quan", "Báo cáo, số liệu", ""], "done": false, "urgent": false}, {"c": ["Cá nhân CBGVNV đủ điều kiện, tiêu chuẩn nâng lương trước hạn nộp hồ sơ theo qui định.", "15h00 ngày 25/11", "BGH", "Đào Duy Lực", "CBGVNV liên quan", "Hồ sơ theo qui định", ""], "done": false, "urgent": true}], "2026-11-26": [{"c": ["Triển khai tài liệu an toàn trên không gian mạng CV 8473.", "26/11", "BGH", "Tô Quốc An", "Đoàn TN, GVCN", "Tài liệu được phổ biến", ""], "done": false, "urgent": false}], "2026-11-27": [{"c": ["Lập danh sách CBGV tham gia bồi dưỡng về AI", "27/11", "BGH", "Theo phân công", "Theo phân công", "Danh sách", ""], "done": false, "urgent": false}, {"c": ["BCHĐU, BGH xét duyệt hồ sơ nâng bậc lương trước thời hạn", "17h00 ngày 27/11", "BCH ĐU, BGH", "Đào Duy Lực", "BCH ĐU, BGH", "Hồ sơ theo qui định", ""], "done": false, "urgent": true}], "2026-11-28": [{"c": ["Soạn thảo quy chế phối hợp nhà trường, gia đình, xã hội CV 8080.", "28/11", "BGH", "Tô Quốc An", "GVNV liên quan", "Quy chế được ban hành", ""], "done": false, "urgent": false}, {"c": ["Họp HĐSP tháng 12/2026", "19h00 ngày 28/11", "BGH", "BGH", "TTCM NV", "Biên bản họp", ""], "done": false, "urgent": true}]};
 const DAY_NAMES = ['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
 const WEEK_COLORS = ['#0071e3','#16a34a','#7c3aed','#ea580c','#0891b2','#dc2626'];
-// 7 data columns matching the user's exact table image (without Lunar Date & without Location)
 const COL_HEADERS = [
   'Nội dung công việc',
   'Thời gian hoàn thành',
@@ -355,7 +366,6 @@ const COL_HEADERS = [
 
 const pad = n => String(n).padStart(2, '0');
 const dateKey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-const parseKey = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
 const mondayOf = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; };
 const fmtVN = d => `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`;
 const fmtShort = d => `${pad(d.getDate())}/${pad(d.getMonth()+1)}`;
@@ -369,18 +379,17 @@ let db = (() => {
   try {
     const raw = localStorage.getItem(STORE_KEY);
     if (raw) {
-      const parsed = JSON.parse(raw);
+      const p = JSON.parse(raw);
       return {
-        schoolYear: parsed.schoolYear || '2026 - 2027',
-        theme: parsed.theme || 'light',
-        weekTitles: parsed.weekTitles || {},
-        // days[key] = [ { c: [7 strings], done: bool, urgent: bool } ]
-        // key can be 'YYYY-MM-DD' or 'W_YYYY-MM-DD' (general weekly tasks)
-        days: parsed.days || {}
+        schoolYear: p.schoolYear || '2026 - 2027',
+        theme: p.theme || 'light',
+        daysPerWeek: p.daysPerWeek === 7 ? 7 : 6, // Mặc định T2-T7 như mẫu 23/11-28/11, có thể bật T2-CN
+        weekTitles: p.weekTitles || {},
+        days: p.days || {}
       };
     }
   } catch(_) {}
-  return { schoolYear: '2026 - 2027', theme: 'light', weekTitles: {}, days: {} };
+  return { schoolYear: '2026 - 2027', theme: 'light', daysPerWeek: 6, weekTitles: {}, days: {} };
 })();
 
 let currentMonth = new Date();
@@ -392,7 +401,7 @@ let toastTimer = null;
 
 function saveDB() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(db)); }
-  catch(_) { showToast('Không thể lưu dữ liệu trên trình duyệt!'); }
+  catch(_) { showToast('Không thể lưu dữ liệu trên thiết bị!'); }
 }
 function showToast(msg) {
   const t = document.getElementById('toast');
@@ -406,7 +415,7 @@ function getRows(k) {
   if (!Array.isArray(arr) || !arr.length) return [emptyRow()];
   return arr;
 }
-function hasRealContent(r) {
+function hasContent(r) {
   return r && Array.isArray(r.c) && r.c.some(v => String(v || '').trim() !== '');
 }
 
@@ -416,6 +425,7 @@ function applyTheme() {
   document.getElementById('themeBtn').textContent = dark ? '☀️' : '🌙';
   document.getElementById('metaThemeColor').setAttribute('content', dark ? '#000000' : '#f5f5f7');
   document.getElementById('metaStatusBar').setAttribute('content', dark ? 'black-translucent' : 'default');
+  document.querySelectorAll('[data-days]').forEach(b => b.classList.toggle('active', Number(b.dataset.days) === db.daysPerWeek));
 }
 
 function renderHeader() {
@@ -429,37 +439,52 @@ function getWeekMetaTitle(wkKey, idx) {
   return db.weekTitles[wkKey] || `TUẦN ${idx + 1}`;
 }
 
-// --- Collect all non-empty rows for a week (General + Mon..Sun) ---
-function collectWeekRows(wkStart) {
+// Build structured day groups for a week: Cả tuần + Thứ Hai..Thứ Bảy (or Chủ nhật)
+function buildWeekGroups(wkStart, forExport = false) {
   const wkKey = 'W_' + dateKey(wkStart);
-  const out = [];
-  let stt = 1;
-  const pushFromKey = (k, label) => {
-    const rows = (db.days[k] || []).filter(hasRealContent);
-    rows.forEach(r => out.push({ stt: stt++, dayLabel: label, row: r }));
-  };
-  pushFromKey(wkKey, 'Cả tuần');
-  for (let i = 0; i < 7; i++) {
-    const d = new Date(wkStart); d.setDate(d.getDate() + i);
-    pushFromKey(dateKey(d), `${DAY_NAMES[d.getDay()]} (${fmtShort(d)})`);
+  const groups = [];
+  const genRows = (db.days[wkKey] || []).filter(hasContent);
+  if (!forExport || genRows.length > 0) {
+    groups.push({
+      key: wkKey,
+      dayName: 'Cả tuần',
+      dateSub: 'Việc chung',
+      isGeneral: true,
+      isToday: false,
+      rows: forExport ? genRows : getRows(wkKey)
+    });
   }
-  return out;
+  const todayStr = dateKey(new Date());
+  const numDays = db.daysPerWeek === 7 ? 7 : 6;
+  for (let i = 0; i < numDays; i++) {
+    const dt = new Date(wkStart); dt.setDate(dt.getDate() + i);
+    const dk = dateKey(dt);
+    const filled = (db.days[dk] || []).filter(hasContent);
+    groups.push({
+      key: dk,
+      dayName: DAY_NAMES[dt.getDay()],
+      dateSub: fmtShort(dt),
+      isGeneral: false,
+      isToday: dk === todayStr,
+      rows: forExport ? (filled.length ? filled : [{ c: ['—','','','','','',''], done: false, urgent: false, placeholder: true }]) : getRows(dk)
+    });
+  }
+  return groups;
 }
 
-// --- RENDER WEEK VIEW ---
+// --- RENDER UNIFIED WEEK TABLE ---
 function renderWeeks() {
   renderHeader();
   const root = document.getElementById('weeksView');
   root.replaceChildren();
   const y = currentMonth.getFullYear(), m = currentMonth.getMonth();
   let d = mondayOf(new Date(y, m, 1));
-  const todayStr = dateKey(new Date());
   const q = searchQuery.trim().toLocaleLowerCase('vi');
   let wi = 0;
 
   while (true) {
     const wkStart = new Date(d);
-    const wkEnd = new Date(wkStart); wkEnd.setDate(wkEnd.getDate() + 6);
+    const wkEnd = new Date(wkStart); wkEnd.setDate(wkEnd.getDate() + (db.daysPerWeek === 7 ? 6 : 5));
     const wkKey = 'W_' + dateKey(wkStart);
     const card = document.createElement('section');
     card.className = 'week-card';
@@ -474,7 +499,7 @@ function renderWeeks() {
     const wInput = document.createElement('input');
     wInput.type = 'text'; wInput.className = 'week-name-input';
     wInput.value = getWeekMetaTitle(wkKey, wi);
-    wInput.title = 'Chạm để sửa tên tuần (VD: TUẦN 12)';
+    wInput.title = 'Chạm để đổi tên tuần (VD: TUẦN 12)';
     wInput.addEventListener('input', () => { db.weekTitles[wkKey] = wInput.value; saveDB(); });
     const rangeSpan = document.createElement('span');
     rangeSpan.className = 'week-range-text';
@@ -496,74 +521,94 @@ function renderWeeks() {
     head.append(titleWrap, actions);
     card.appendChild(head);
 
+    // Unified 9-Column Table: THỨ / NGÀY | STT | 7 content columns
     const scrollWrap = document.createElement('div');
     scrollWrap.className = 'week-scroll';
+    const tbl = document.createElement('table');
+    tbl.className = 'lct-table';
+    tbl.innerHTML = `<colgroup>
+      <col style="width:108px"><col style="width:42px"><col style="width:24%"><col style="width:10.5%">
+      <col style="width:10.5%"><col style="width:11.5%"><col style="width:12%"><col style="width:12%"><col style="width:9.5%">
+    </colgroup>
+    <thead><tr>
+      <th>Thứ / Ngày</th><th>STT</th>${COL_HEADERS.map(h => `<th>${h}</th>`).join('')}
+    </tr></thead>`;
 
-    // Helper to build a day block (General weekly or Mon..Sun)
-    const buildDayBlock = (k, labelText, isToday, isGeneral) => {
-      const blk = document.createElement('div');
-      blk.className = 'day-block' + (isToday ? ' is-today' : '') + (isGeneral ? ' is-general' : '');
-      blk.dataset.dayKey = k;
-      if (isToday) blk.id = 'todayBlock';
+    const tbody = document.createElement('tbody');
+    const groups = buildWeekGroups(wkStart, false);
+    let weekStt = 1;
 
-      const dBar = document.createElement('div');
-      dBar.className = 'day-bar';
-      const lbl = document.createElement('div');
-      lbl.className = 'day-label';
-      if (isToday) lbl.innerHTML += '<span class="today-pill">HÔM NAY</span>';
-      if (isGeneral) lbl.innerHTML += '<span class="gen-pill">CẢ TUẦN</span>';
-      lbl.append(document.createTextNode(labelText));
-
-      const dBtns = document.createElement('div');
-      dBtns.style.display = 'flex'; dBtns.style.gap = '6px';
-      const addB = document.createElement('button'); addB.type = 'button'; addB.className = 'mini-btn'; addB.textContent = '+ Thêm việc';
-      addB.onclick = () => {
-        const list = getRows(k);
-        list.push(emptyRow());
-        db.days[k] = list; saveDB(); renderWeeks();
-      };
-      dBtns.append(addB);
-      dBar.append(lbl, dBtns);
-      blk.appendChild(dBar);
-
-      const tbl = document.createElement('table');
-      tbl.className = 'lct-table';
-      tbl.innerHTML = `<colgroup>
-        <col style="width:42px"><col style="width:27%"><col style="width:11%"><col style="width:11%">
-        <col style="width:12%"><col style="width:13%"><col style="width:13%"><col style="width:10%">
-      </colgroup>
-      <thead><tr>
-        <th>STT</th>${COL_HEADERS.map(h => `<th>${h}</th>`).join('')}
-      </tr></thead>`;
-      const tbody = document.createElement('tbody');
-      const rows = getRows(k);
-
-      rows.forEach((rowObj, ri) => {
-        const tr = document.createElement('tr');
-        const matchQ = !q || rowObj.c.some(v => String(v||'').toLocaleLowerCase('vi').includes(q)) || labelText.toLocaleLowerCase('vi').includes(q);
+    groups.forEach(grp => {
+      // Filter visible rows within this day group
+      const visibleIndices = [];
+      grp.rows.forEach((rowObj, ri) => {
+        const dayStr = `${grp.dayName} ${grp.dateSub}`.toLocaleLowerCase('vi');
+        const matchQ = !q || rowObj.c.some(v => String(v||'').toLocaleLowerCase('vi').includes(q)) || dayStr.includes(q);
         const matchF = activeFilter === 'all'
-          || (activeFilter === 'pending' && hasRealContent(rowObj) && !rowObj.done)
-          || (activeFilter === 'urgent' && hasRealContent(rowObj) && rowObj.urgent);
-        if (!matchQ || !matchF) tr.classList.add('row-hidden');
+          || (activeFilter === 'pending' && hasContent(rowObj) && !rowObj.done)
+          || (activeFilter === 'urgent' && hasContent(rowObj) && rowObj.urgent);
+        if (matchQ && matchF) visibleIndices.push(ri);
+      });
+      if (!visibleIndices.length && (q || activeFilter !== 'all')) return;
+
+      const rowsToRender = visibleIndices.length ? visibleIndices : grp.rows.map((_, i) => i);
+
+      rowsToRender.forEach((ri, vIdx) => {
+        const rowObj = grp.rows[ri];
+        const tr = document.createElement('tr');
+        if (vIdx === 0) {
+          tr.classList.add('day-first');
+          tr.dataset.dayKey = grp.key;
+          if (grp.isToday) tr.id = 'todayRow';
+        }
         if (rowObj.done) tr.classList.add('row-done');
         if (rowObj.urgent) tr.classList.add('row-urgent');
 
+        // Column 1: THỨ / NGÀY (merged vertically across all rows of this day!)
+        if (vIdx === 0) {
+          const tdDay = document.createElement('td');
+          tdDay.className = 'day-col' + (grp.isGeneral ? ' is-general' : '') + (grp.isToday ? ' is-today' : '');
+          tdDay.rowSpan = rowsToRender.length;
+          if (grp.isToday) {
+            const tg = document.createElement('div'); tg.className = 'today-tag'; tg.textContent = 'HÔM NAY';
+            tdDay.appendChild(tg);
+          }
+          const dn = document.createElement('div'); dn.className = 'day-name-txt'; dn.textContent = grp.dayName;
+          const ds = document.createElement('div'); ds.className = 'day-date-txt'; ds.textContent = grp.dateSub;
+          const addBtn = document.createElement('button');
+          addBtn.type = 'button'; addBtn.className = 'add-day-row-btn'; addBtn.textContent = '+ Thêm';
+          addBtn.title = `Thêm công việc cho ${grp.dayName} (${grp.dateSub})`;
+          addBtn.onclick = () => {
+            const list = getRows(grp.key);
+            list.push(emptyRow());
+            db.days[grp.key] = list; saveDB(); renderWeeks();
+          };
+          tdDay.append(dn, ds, addBtn);
+          tr.appendChild(tdDay);
+        }
+
+        // Column 2: STT
         const tdStt = document.createElement('td');
         tdStt.className = 'stt-col';
-        tdStt.textContent = String(ri + 1);
+        if (hasContent(rowObj)) {
+          tdStt.textContent = String(weekStt++);
+        } else {
+          tdStt.textContent = '·';
+        }
         tr.appendChild(tdStt);
 
+        // Columns 3..9
         rowObj.c.forEach((val, ci) => {
           const td = document.createElement('td');
           const inp = document.createElement(ci === 0 ? 'textarea' : 'input');
           if (ci !== 0) { inp.type = 'text'; inp.className = 'cell-in'; }
           inp.value = val || '';
-          inp.placeholder = ci === 0 ? 'Nhập nội dung công việc…' : (ci === 1 ? (isGeneral ? 'Cả tuần' : fmtShort(parseKey(k))) : '');
+          inp.placeholder = ci === 0 ? 'Nhập nội dung công việc…' : (ci === 1 ? (grp.isGeneral ? 'Cả tuần' : grp.dateSub) : '');
           inp.addEventListener('input', () => {
-            const list = getRows(k);
+            const list = getRows(grp.key);
             while (list.length <= ri) list.push(emptyRow());
             list[ri].c[ci] = inp.value;
-            db.days[k] = list; saveDB();
+            db.days[grp.key] = list; saveDB();
           });
           td.appendChild(inp);
 
@@ -574,25 +619,25 @@ function renderWeeks() {
             bDone.textContent = rowObj.done ? '✓ Xong' : '○ Xong';
             if (rowObj.done) bDone.classList.add('is-done');
             bDone.onclick = () => {
-              const list = getRows(k); list[ri].done = !list[ri].done;
-              db.days[k] = list; saveDB(); renderWeeks();
+              const list = getRows(grp.key); list[ri].done = !list[ri].done;
+              db.days[grp.key] = list; saveDB(); renderWeeks();
             };
 
             const bUrg = document.createElement('button'); bUrg.type = 'button';
             bUrg.textContent = rowObj.urgent ? '🔴 Chữ đỏ' : '⚪ Chữ đỏ';
             if (rowObj.urgent) bUrg.classList.add('is-urgent');
             bUrg.onclick = () => {
-              const list = getRows(k); list[ri].urgent = !list[ri].urgent;
-              db.days[k] = list; saveDB(); renderWeeks();
+              const list = getRows(grp.key); list[ri].urgent = !list[ri].urgent;
+              db.days[grp.key] = list; saveDB(); renderWeeks();
             };
 
             const bDel = document.createElement('button'); bDel.type = 'button';
             bDel.textContent = '✕ Xóa';
             bDel.onclick = () => {
-              const list = getRows(k);
+              const list = getRows(grp.key);
               if (list.length > 1) list.splice(ri, 1);
               else list[0] = emptyRow();
-              db.days[k] = list; saveDB(); renderWeeks();
+              db.days[grp.key] = list; saveDB(); renderWeeks();
             };
             tools.append(bDone, bUrg, bDel);
             td.appendChild(tools);
@@ -601,32 +646,20 @@ function renderWeeks() {
         });
         tbody.appendChild(tr);
       });
+    });
 
-      tbl.appendChild(tbody);
-      blk.appendChild(tbl);
-      return blk;
-    };
-
-    // 1. General weekly block (Cả tuần)
-    scrollWrap.appendChild(buildDayBlock(wkKey, 'Công việc chung cả tuần', false, true));
-
-    // 2. Mon -> Sun blocks
-    for (let i = 0; i < 7; i++) {
-      const cur = new Date(d);
-      const dk = dateKey(cur);
-      const label = `${DAY_NAMES[cur.getDay()]} – ${fmtVN(cur)}`;
-      scrollWrap.appendChild(buildDayBlock(dk, label, dk === todayStr, false));
-      d.setDate(d.getDate() + 1);
-    }
-
+    tbl.appendChild(tbody);
+    scrollWrap.appendChild(tbl);
     card.appendChild(scrollWrap);
     root.appendChild(card);
+
+    d.setDate(d.getDate() + 7);
     wi++;
     if (d.getMonth() !== m && d.getDay() === 1) break;
   }
 }
 
-// --- RENDER MONTH VIEW (Solar only) ---
+// --- RENDER MONTH VIEW ---
 function renderMonth() {
   renderHeader();
   const root = document.getElementById('monthView');
@@ -645,7 +678,7 @@ function renderMonth() {
 
   for (let cur = new Date(first); cur <= end; cur.setDate(cur.getDate() + 1)) {
     const dk = dateKey(cur);
-    const items = (db.days[dk] || []).filter(hasRealContent);
+    const items = (db.days[dk] || []).filter(hasContent);
     const cell = document.createElement('button');
     cell.type = 'button';
     cell.className = 'm-cell' + (cur.getMonth() !== m ? ' other' : '') + (dk === todayStr ? ' is-today' : '');
@@ -670,30 +703,30 @@ function renderStats() {
   root.replaceChildren();
   const y = currentMonth.getFullYear(), m = currentMonth.getMonth();
   let total = 0, done = 0, urgent = 0;
-  for (let d = new Date(y, m, 1); d.getMonth() === m; d.setDate(d.getDate() + 1)) {
-    const items = (db.days[dateKey(d)] || []).filter(hasRealContent);
+  for (let cur = new Date(y, m, 1); cur.getMonth() === m; cur.setDate(cur.getDate() + 1)) {
+    const items = (db.days[dateKey(cur)] || []).filter(hasContent);
     total += items.length;
     done += items.filter(x => x.done).length;
     urgent += items.filter(x => x.urgent).length;
   }
   root.innerHTML = `
     <div class="stats-cards">
-      <div class="stat-card"><strong>${total}</strong><span>Tổng công việc tháng ${m+1}/${y}</span></div>
+      <div class="stat-card"><strong>${total}</strong><span>Công việc theo ngày (T${m+1}/${y})</span></div>
       <div class="stat-card"><strong style="color:var(--success)">${done}</strong><span>Đã hoàn thành</span></div>
       <div class="stat-card"><strong style="color:var(--danger)">${urgent}</strong><span>Việc quan trọng / chữ đỏ</span></div>
     </div>
   `;
 }
 
-// --- COPY WEEK TO NEXT WEEK ---
+// --- COPY WEEK ---
 function copyWeekToNext(wkStart) {
   const nextStart = new Date(wkStart); nextStart.setDate(nextStart.getDate() + 7);
   let count = 0;
   const copyKey = (srcK, dstK) => {
-    const src = (db.days[srcK] || []).filter(hasRealContent);
+    const src = (db.days[srcK] || []).filter(hasContent);
     if (!src.length) return;
     count += src.length;
-    const dst = (db.days[dstK] || []).filter(hasRealContent);
+    const dst = (db.days[dstK] || []).filter(hasContent);
     db.days[dstK] = dst.concat(src.map(x => ({ c: [...x.c], done: false, urgent: x.urgent })));
   };
   if (!confirm(`Sao chép toàn bộ công việc tuần này sang tuần sau (từ ${fmtVN(nextStart)})?`)) return;
@@ -707,7 +740,7 @@ function copyWeekToNext(wkStart) {
   saveDB(); renderWeeks(); showToast(`Đã sao chép ${count} công việc sang tuần sau.`);
 }
 
-// --- SMART SHARE / DOWNLOAD (PC: direct download + clipboard copy; Mobile: native Share Sheet) ---
+// --- SMART SHARE / DOWNLOAD (PC: auto download + clipboard copy; Mobile: native Share Sheet) ---
 async function shareOrDownload(blob, filename, mime, title) {
   const ua = navigator.userAgent || '';
   const isMobile = /Android|iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
@@ -731,7 +764,7 @@ async function shareOrDownload(blob, filename, mime, title) {
   else showToast('Đã tải tệp về thư mục Tải xuống (Downloads).');
 }
 
-// --- EXPORT PNG (Exact 8-column school table format) ---
+// --- EXPORT PNG (Unified 9-column table with vertically merged THỨ / NGÀY for EVERY day in week) ---
 function wrapLines(ctx, text, maxW) {
   const paras = String(text || '').split(/\r?\n/);
   const out = [];
@@ -749,33 +782,34 @@ function wrapLines(ctx, text, maxW) {
 }
 
 async function exportWeekPng(wkStart, wi) {
-  const wkEnd = new Date(wkStart); wkEnd.setDate(wkEnd.getDate() + 6);
+  const wkEnd = new Date(wkStart); wkEnd.setDate(wkEnd.getDate() + (db.daysPerWeek === 7 ? 6 : 5));
   const wkKey = 'W_' + dateKey(wkStart);
   const wkTitle = `${getWeekMetaTitle(wkKey, wi).toUpperCase()} - NĂM HỌC ${db.schoolYear}`;
   const wkRange = `Từ ngày ${fmtVN(wkStart)} đến ngày ${fmtVN(wkEnd)}`;
-  const items = collectWeekRows(wkStart);
-  if (!items.length) { showToast('Tuần này chưa có nội dung công việc để xuất ảnh.'); return; }
+  const groups = buildWeekGroups(wkStart, true);
 
-  const W = 1680, padX = 28, padTop = 26, titleH = 68, thH = 52;
-  const colW = [54, 470, 150, 160, 170, 210, 210, 200]; // sum = 1624
+  const W = 1760, padX = 28, padTop = 26, titleH = 68, thH = 54;
+  // 9 cols: THỨ/NGÀY | STT | NỘI DUNG | THỜI GIAN | CHỈ ĐẠO | PHỤ TRÁCH | PHỐI HỢP | SẢN PHẨM | ĐÁNH GIÁ
+  const colW = [132, 48, 434, 150, 150, 165, 195, 200, 230]; // sum = 1704
   const mC = document.createElement('canvas').getContext('2d');
   mC.font = '18px "Times New Roman",serif';
 
-  // Group by dayLabel so day separator rows appear cleanly
-  const flatRows = [];
-  let lastDay = '';
-  items.forEach(it => {
-    if (it.dayLabel !== lastDay) {
-      flatRows.push({ type: 'sep', label: it.dayLabel, h: 34 });
-      lastDay = it.dayLabel;
-    }
-    const cells = [String(it.stt), ...it.row.c];
-    const wrapped = cells.map((txt, ci) => wrapLines(mC, txt, colW[ci] - 14));
-    const maxL = Math.max(1, ...wrapped.map(a => a.length));
-    flatRows.push({ type: 'data', wrapped, urgent: it.row.urgent, h: Math.max(36, maxL * 23 + 14) });
+  let stt = 1;
+  const measuredGroups = groups.map(grp => {
+    const mRows = grp.rows.map(r => {
+      const sttTxt = r.placeholder ? '' : String(stt++);
+      const vals = [sttTxt, ...r.c];
+      const wrapped = vals.map((txt, ci) => wrapLines(mC, txt, colW[ci + 1] - 14));
+      const maxL = Math.max(1, ...wrapped.map(a => a.length));
+      const h = Math.max(r.placeholder ? 44 : 38, maxL * 23 + 14);
+      return { wrapped, urgent: r.urgent, placeholder: r.placeholder, h };
+    });
+    const totalH = Math.max(54, mRows.reduce((s, x) => s + x.h, 0));
+    if (mRows.length === 1 && mRows[0].h < totalH) mRows[0].h = totalH;
+    return { ...grp, mRows, totalH };
   });
 
-  const H = padTop + titleH + thH + flatRows.reduce((s, r) => s + r.h, 0) + 34;
+  const H = padTop + titleH + thH + measuredGroups.reduce((s, g) => s + g.totalH, 0) + 34;
   const canvas = document.createElement('canvas');
   canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext('2d');
@@ -788,12 +822,12 @@ async function exportWeekPng(wkStart, wi) {
   ctx.fillText(wkRange, W / 2, padTop + 34);
 
   let cy = padTop + titleH;
-  const heads = ['STT', ...COL_HEADERS.map(h => h.toUpperCase())];
+  const heads = ['THỨ / NGÀY', 'STT', ...COL_HEADERS.map(h => h.toUpperCase())];
   let cx = padX;
-  ctx.font = 'bold 16px "Times New Roman",serif';
+  ctx.font = 'bold 15px "Times New Roman",serif';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   heads.forEach((h, i) => {
-    ctx.fillStyle = '#f8fafc'; ctx.fillRect(cx, cy, colW[i], thH);
+    ctx.fillStyle = '#f4f6f9'; ctx.fillRect(cx, cy, colW[i], thH);
     ctx.strokeStyle = '#000000'; ctx.lineWidth = 1; ctx.strokeRect(cx, cy, colW[i], thH);
     ctx.fillStyle = '#000000';
     const ls = wrapLines(ctx, h, colW[i] - 10);
@@ -802,69 +836,85 @@ async function exportWeekPng(wkStart, wi) {
   });
   cy += thH;
 
-  const tblW = colW.reduce((a,b) => a + b, 0);
-  flatRows.forEach(fr => {
-    if (fr.type === 'sep') {
-      ctx.fillStyle = '#eef2f6'; ctx.fillRect(padX, cy, tblW, fr.h);
-      ctx.strokeStyle = '#000000'; ctx.strokeRect(padX, cy, tblW, fr.h);
-      ctx.fillStyle = '#0f172a'; ctx.font = 'bold 18px "Times New Roman",serif';
-      ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      ctx.fillText(fr.label, padX + 10, cy + fr.h / 2);
-      cy += fr.h;
-      return;
-    }
-    let x = padX;
-    fr.wrapped.forEach((ls, ci) => {
-      ctx.strokeStyle = '#000000'; ctx.strokeRect(x, cy, colW[ci], fr.h);
-      ctx.fillStyle = fr.urgent ? '#c00000' : '#000000';
-      ctx.font = '18px "Times New Roman",serif';
-      ctx.textAlign = ci === 1 ? 'left' : 'center';
-      ctx.textBaseline = 'top';
-      const blockH = ls.length * 22;
-      const startY = cy + (fr.h - blockH) / 2;
-      ls.forEach((ln, li) => {
-        ctx.fillText(ln, ci === 1 ? x + 8 : x + colW[ci] / 2, startY + li * 22);
+  measuredGroups.forEach(grp => {
+    const gy = cy;
+    // Merged THỨ / NGÀY cell
+    ctx.fillStyle = grp.isGeneral ? '#fff8eb' : '#fafafa';
+    ctx.fillRect(padX, gy, colW[0], grp.totalH);
+    ctx.strokeStyle = '#000000'; ctx.lineWidth = 1;
+    ctx.strokeRect(padX, gy, colW[0], grp.totalH);
+    ctx.fillStyle = '#000000'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = 'bold 18px "Times New Roman",serif';
+    ctx.fillText(grp.dayName, padX + colW[0]/2, gy + grp.totalH/2 - 11);
+    ctx.font = '16px "Times New Roman",serif';
+    ctx.fillText(grp.dateSub, padX + colW[0]/2, gy + grp.totalH/2 + 12);
+
+    // Sub-rows for this day
+    let ry = gy;
+    grp.mRows.forEach(mr => {
+      let x = padX + colW[0];
+      mr.wrapped.forEach((ls, ci) => {
+        const w = colW[ci + 1];
+        ctx.strokeStyle = '#000000'; ctx.strokeRect(x, ry, w, mr.h);
+        ctx.fillStyle = mr.placeholder ? '#94a3b8' : (mr.urgent ? '#c00000' : '#000000');
+        ctx.font = '18px "Times New Roman",serif';
+        ctx.textAlign = (ci === 1 && !mr.placeholder) ? 'left' : 'center';
+        ctx.textBaseline = 'top';
+        const blockH = ls.length * 22;
+        const startY = ry + (mr.h - blockH) / 2;
+        ls.forEach((ln, li) => {
+          ctx.fillText(ln, (ci === 1 && !mr.placeholder) ? x + 8 : x + w / 2, startY + li * 22);
+        });
+        x += w;
       });
-      x += colW[ci];
+      ry += mr.h;
     });
-    cy += fr.h;
+    cy += grp.totalH;
   });
 
   const blob = await new Promise(res => canvas.toBlob(res, 'image/png', 1));
   if (blob) await shareOrDownload(blob, `Lich_cong_tac_${dateKey(wkStart)}.png`, 'image/png', wkTitle);
 }
 
-// --- PRINT / PDF ---
+// --- PRINT / PDF (Unified 9-column table with rowspan per day) ---
 function printWeek(wkStart, wi) {
-  const wkEnd = new Date(wkStart); wkEnd.setDate(wkEnd.getDate() + 6);
+  const wkEnd = new Date(wkStart); wkEnd.setDate(wkEnd.getDate() + (db.daysPerWeek === 7 ? 6 : 5));
   const wkKey = 'W_' + dateKey(wkStart);
   const wkTitle = `${getWeekMetaTitle(wkKey, wi).toUpperCase()} - NĂM HỌC ${db.schoolYear}`;
   const wkRange = `Từ ngày ${fmtVN(wkStart)} đến ngày ${fmtVN(wkEnd)}`;
-  const items = collectWeekRows(wkStart);
-  let rowsHtml = '', lastDay = '';
-  items.forEach(it => {
-    if (it.dayLabel !== lastDay) {
-      rowsHtml += `<tr class="p-day-sep"><td colspan="8">${esc(it.dayLabel)}</td></tr>`;
-      lastDay = it.dayLabel;
-    }
-    rowsHtml += `<tr class="${it.row.urgent ? 'p-urgent' : ''}">
-      <td style="text-align:center">${it.stt}</td>
-      <td style="white-space:pre-wrap">${esc(it.row.c[0])}</td>
-      <td style="text-align:center">${esc(it.row.c[1])}</td>
-      <td style="text-align:center">${esc(it.row.c[2])}</td>
-      <td style="text-align:center">${esc(it.row.c[3])}</td>
-      <td style="text-align:center">${esc(it.row.c[4])}</td>
-      <td style="text-align:center">${esc(it.row.c[5])}</td>
-      <td style="text-align:center">${esc(it.row.c[6])}</td>
-    </tr>`;
+  const groups = buildWeekGroups(wkStart, true);
+
+  let stt = 1, rowsHtml = '';
+  groups.forEach(grp => {
+    grp.rows.forEach((r, idx) => {
+      const sttTxt = r.placeholder ? '' : String(stt++);
+      rowsHtml += `<tr class="${r.urgent ? 'p-urgent' : ''}">`;
+      if (idx === 0) {
+        rowsHtml += `<td class="p-day" rowspan="${grp.rows.length}">${esc(grp.dayName)}<div style="font-weight:normal">${esc(grp.dateSub)}</div></td>`;
+      }
+      rowsHtml += `<td style="text-align:center">${sttTxt}</td>
+        <td style="white-space:pre-wrap;text-align:${r.placeholder ? 'center' : 'left'}">${esc(r.c[0])}</td>
+        <td style="text-align:center">${esc(r.c[1])}</td>
+        <td style="text-align:center">${esc(r.c[2])}</td>
+        <td style="text-align:center">${esc(r.c[3])}</td>
+        <td style="text-align:center">${esc(r.c[4])}</td>
+        <td style="text-align:center">${esc(r.c[5])}</td>
+        <td style="text-align:center">${esc(r.c[6])}</td>
+      </tr>`;
+    });
   });
+
   const pr = document.getElementById('printRoot');
   pr.innerHTML = `<div class="print-paper">
     <h2>${esc(wkTitle)}</h2>
     <div class="p-range">${esc(wkRange)}</div>
     <table class="print-table">
-      <thead><tr><th>STT</th>${COL_HEADERS.map(h => `<th>${h.toUpperCase()}</th>`).join('')}</tr></thead>
-      <tbody>${rowsHtml || '<tr><td colspan="8" style="text-align:center">Chưa có công việc</td></tr>'}</tbody>
+      <colgroup>
+        <col style="width:9%"><col style="width:3.5%"><col style="width:25.5%"><col style="width:9.5%">
+        <col style="width:9.5%"><col style="width:10.5%"><col style="width:11%"><col style="width:11.5%"><col style="width:10%">
+      </colgroup>
+      <thead><tr><th>THỨ / NGÀY</th><th>STT</th>${COL_HEADERS.map(h => `<th>${h.toUpperCase()}</th>`).join('')}</tr></thead>
+      <tbody>${rowsHtml}</tbody>
     </table>
   </div>`;
   pr.classList.remove('hidden');
@@ -872,7 +922,7 @@ function printWeek(wkStart, wi) {
 }
 window.addEventListener('afterprint', () => document.getElementById('printRoot').classList.add('hidden'));
 
-// --- EXPORT WORD (.docx Open XML, A4 Landscape, exact 8 columns) ---
+// --- EXPORT WORD (.docx Open XML with vMerge per day, A4 Landscape) ---
 function xEsc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 function zipStored(files) {
   const enc = new TextEncoder(), parts = [], central = []; let offset = 0;
@@ -892,40 +942,43 @@ function zipStored(files) {
 }
 
 async function exportWeekDocx(wkStart, wi) {
-  const wkEnd = new Date(wkStart); wkEnd.setDate(wkEnd.getDate() + 6);
+  const wkEnd = new Date(wkStart); wkEnd.setDate(wkEnd.getDate() + (db.daysPerWeek === 7 ? 6 : 5));
   const wkKey = 'W_' + dateKey(wkStart);
   const wkTitle = `${getWeekMetaTitle(wkKey, wi).toUpperCase()} - NĂM HỌC ${db.schoolYear}`;
   const wkRange = `Từ ngày ${fmtVN(wkStart)} đến ngày ${fmtVN(wkEnd)}`;
-  const items = collectWeekRows(wkStart);
+  const groups = buildWeekGroups(wkStart, true);
 
-  // A4 Landscape: 16838 x 11906 dxa, margins 720 dxa -> content width 15398
-  const widths = [540, 4458, 1400, 1500, 1650, 1950, 2000, 1900];
+  // A4 Landscape content width = 15398 dxa
+  const widths = [1320, 480, 4058, 1340, 1400, 1550, 1750, 1800, 1700];
   const run = (txt, bold=false, sz=22, color='000000') =>
     `<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="${sz}"/><w:color w:val="${color}"/>${bold?'<w:b/>':''}</w:rPr><w:t xml:space="preserve">${xEsc(txt)}</w:t></w:r>`;
-  const p = (txt, align='center', bold=false, sz=22, color='000000', after=40) =>
+  const p = (txt, align='center', bold=false, sz=22, color='000000', after=20) =>
     `<w:p><w:pPr><w:jc w:val="${align}"/><w:spacing w:after="${after}"/></w:pPr>${run(txt,bold,sz,color)}</w:p>`;
-  const tc = (txt, w, align='center', bold=false, color='000000', span=1, shade='') =>
-    `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${span>1?`<w:gridSpan w:val="${span}"/>`:''}${shade?`<w:shd w:val="clear" w:fill="${shade}"/>`:''}<w:tcBorders><w:top w:val="single" w:sz="4"/><w:left w:val="single" w:sz="4"/><w:bottom w:val="single" w:sz="4"/><w:right w:val="single" w:sz="4"/></w:tcBorders><w:vAlign w:val="center"/></w:tcPr>${String(txt||'').split(/\r?\n/).map(l=>p(l,align,bold,22,color,20)).join('')}</w:tc>`;
+  const tc = (txt, w, { align='center', bold=false, color='000000', shade='', vMerge='' } = {}) =>
+    `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${vMerge?`<w:vMerge w:val="${vMerge}"/>`:''}${shade?`<w:shd w:val="clear" w:fill="${shade}"/>`:''}<w:tcBorders><w:top w:val="single" w:sz="4"/><w:left w:val="single" w:sz="4"/><w:bottom w:val="single" w:sz="4"/><w:right w:val="single" w:sz="4"/></w:tcBorders><w:vAlign w:val="center"/></w:tcPr>${String(txt||'').split(/\r?\n/).map(l=>p(l,align,bold,22,color,20)).join('')}</w:tc>`;
 
   let rowsXml = `<w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>` +
-    ['STT', ...COL_HEADERS.map(h => h.toUpperCase())].map((h, i) => tc(h, widths[i], 'center', true, '000000', 1, 'F1F5F9')).join('') + `</w:tr>`;
-  let lastDay = '';
-  items.forEach(it => {
-    if (it.dayLabel !== lastDay) {
-      rowsXml += `<w:tr><w:trPr><w:cantSplit/></w:trPr>${tc(it.dayLabel, 15398, 'left', true, '000000', 8, 'EEF2F6')}</w:tr>`;
-      lastDay = it.dayLabel;
-    }
-    const col = it.row.urgent ? 'C00000' : '000000';
-    const cells = [String(it.stt), ...it.row.c];
-    rowsXml += `<w:tr><w:trPr><w:cantSplit/></w:trPr>` +
-      cells.map((v, ci) => tc(v, widths[ci], ci === 1 ? 'left' : 'center', false, col)).join('') + `</w:tr>`;
+    ['THỨ / NGÀY', 'STT', ...COL_HEADERS.map(h => h.toUpperCase())].map((h, i) => tc(h, widths[i], { bold: true, shade: 'F1F5F9' })).join('') + `</w:tr>`;
+
+  let stt = 1;
+  groups.forEach(grp => {
+    grp.rows.forEach((r, idx) => {
+      const col = r.urgent ? 'C00000' : '000000';
+      const sttTxt = r.placeholder ? '' : String(stt++);
+      const dayCell = idx === 0
+        ? tc(`${grp.dayName}\n${grp.dateSub}`, widths[0], { bold: true, shade: grp.isGeneral ? 'FFF8EB' : 'FAFAFA', vMerge: 'restart' })
+        : tc('', widths[0], { shade: grp.isGeneral ? 'FFF8EB' : 'FAFAFA', vMerge: 'continue' });
+      const vals = [sttTxt, ...r.c];
+      rowsXml += `<w:tr><w:trPr><w:cantSplit/></w:trPr>${dayCell}` +
+        vals.map((v, ci) => tc(v, widths[ci + 1], { align: (ci === 1 && !r.placeholder) ? 'left' : 'center', color: col })).join('') + `</w:tr>`;
+    });
   });
 
   const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>
 ${p(wkTitle,'center',true,28,'000000',40)}
 ${p(wkRange,'center',false,24,'000000',140)}
-<w:tbl><w:tblPr><w:tblW w:w="15398" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:left w:w="80" w:type="dxa"/><w:right w:w="80" w:type="dxa"/></w:tblCellMar></w:tblPr>
+<w:tbl><w:tblPr><w:tblW w:w="15398" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="55" w:type="dxa"/><w:bottom w:w="55" w:type="dxa"/><w:left w:w="70" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr>
 <w:tblGrid>${widths.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${rowsXml}</w:tbl>
 <w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="720" w:bottom="720" w:left="720" w:right="720"/></w:sectPr>
 </w:body></w:document>`;
@@ -961,6 +1014,31 @@ document.getElementById('themeBtn').onclick = () => { db.theme = db.theme === 'd
 document.getElementById('drawerBtn').onclick = () => document.getElementById('toolsDrawer').classList.toggle('hidden');
 document.getElementById('schoolYearInput').addEventListener('input', e => { db.schoolYear = e.target.value; saveDB(); renderHeader(); });
 
+document.querySelectorAll('[data-days]').forEach(btn => {
+  btn.onclick = () => {
+    db.daysPerWeek = Number(btn.dataset.days);
+    applyTheme(); saveDB();
+    if (activeTab === 'week') renderWeeks();
+  };
+});
+
+document.getElementById('loadSampleBtn').onclick = () => {
+  if (!confirm('Nạp thử 17 đầu việc của Tuần 12 (23/11 – 28/11/2026) đã phân cụ thể theo từng thứ để xem mẫu?')) return;
+  db.weekTitles['W_2026-11-23'] = 'TUẦN 12';
+  for (const [k, rows] of Object.entries(SAMPLE_W12)) {
+    db.days[k] = JSON.parse(JSON.stringify(rows));
+  }
+  saveDB();
+  currentMonth = new Date(2026, 10, 1);
+  document.getElementById('toolsDrawer').classList.add('hidden');
+  switchTab('week');
+  requestAnimationFrame(() => {
+    const el = document.querySelector('[data-day-key="W_2026-11-23"]');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  showToast('Đã nạp mẫu Tuần 12 (23/11 – 28/11/2026) phân theo từng thứ!');
+};
+
 document.getElementById('searchInput').addEventListener('input', e => {
   searchQuery = e.target.value;
   if (activeTab !== 'week') switchTab('week');
@@ -980,12 +1058,12 @@ document.getElementById('jumpTodayBtn').onclick = () => {
   const now = new Date();
   currentMonth = new Date(now.getFullYear(), now.getMonth(), 1);
   switchTab('week');
-  requestAnimationFrame(() => document.getElementById('todayBlock')?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+  requestAnimationFrame(() => document.getElementById('todayRow')?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
 };
 
 // Backup / Restore JSON
 document.getElementById('backupBtn').onclick = async () => {
-  const blob = new Blob([JSON.stringify({ format: 'lct-truonghoc-v4', version: 1, exportedAt: new Date().toISOString(), db }, null, 2)], { type: 'application/json;charset=utf-8' });
+  const blob = new Blob([JSON.stringify({ format: 'lct-truonghoc-v4', version: 2, exportedAt: new Date().toISOString(), db }, null, 2)], { type: 'application/json;charset=utf-8' });
   await shareOrDownload(blob, `Sao_luu_lich_cong_tac_${dateKey(new Date())}.json`, 'application/json', 'Sao lưu Lịch Công Tác');
 };
 document.getElementById('restoreInput').addEventListener('change', async e => {
@@ -1000,14 +1078,13 @@ document.getElementById('restoreInput').addEventListener('change', async e => {
   finally { e.target.value = ''; }
 });
 
-// Service Worker
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {}));
 }
 
 applyTheme();
 renderWeeks();
-requestAnimationFrame(() => document.getElementById('todayBlock')?.scrollIntoView({ block: 'center' }));
+requestAnimationFrame(() => document.getElementById('todayRow')?.scrollIntoView({ block: 'center' }));
 })();
 </script>
 </body>

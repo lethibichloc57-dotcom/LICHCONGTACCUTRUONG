@@ -1,7 +1,7 @@
 {
-  "name": "Lịch Công Tác – Quản Lý Tuần",
+  "name": "Lịch Công Tác Tuần – Theo Thứ",
   "short_name": "Lịch Công Tác",
-  "description": "Ứng dụng quản lý lịch công tác theo thứ trong tuần, chuẩn biểu mẫu 8 cột (PC & iPhone/iPad ngoại tuyến).",
+  "description": "Lịch công tác tuần cụ thể theo từng thứ (Thứ Hai – Chủ nhật), đầy đủ 9 cột biểu mẫu, xuất ảnh Zalo, Word & PDF (PC & iPhone/iPad).",
   "lang": "vi",
   "start_url": "./",
   "scope": "./",

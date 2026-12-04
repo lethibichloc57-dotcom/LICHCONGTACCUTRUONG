@@ -1,5 +1,5 @@
-/* Service Worker - Lịch Công Tác Pro v6.0 (PC & iOS PWA) */
-const CACHE_NAME = 'lich-cong-tac-pro-v6.0';
+/* Service Worker - Lịch Công Tác Theo Thứ v6.1 (PC & iOS PWA) */
+const CACHE_NAME = 'lich-cong-tac-theothu-v6.1';
 const CORE_ASSETS = [
   './',
   './index.html',
