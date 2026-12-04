@@ -3,104 +3,189 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f5f5f7" id="metaThemeColor">
+<meta name="theme-color" content="#0e2444" id="metaThemeColor">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default" id="metaStatusBar">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" id="metaStatusBar">
 <meta name="apple-mobile-web-app-title" content="Lịch Công Tác">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-<title>Lịch Công Tác Tuần – Theo Thứ</title>
+<title>Lịch Công Tác Tuần – Luxury Pro</title>
 <style>
 :root{
-  --bg:#f5f5f7;--surface:#ffffff;--surface-2:#f2f2f7;--glass:rgba(255,255,255,0.88);
-  --ink:#1d1d1f;--muted:#6e6e73;--line:rgba(0,0,0,0.10);--line-strong:rgba(0,0,0,0.18);
-  --accent:#0071e3;--accent-soft:rgba(0,113,227,0.10);
-  --success:#248a3d;--success-soft:rgba(36,138,61,0.12);
-  --warn:#c96900;--warn-soft:rgba(245,158,11,0.13);
-  --danger:#c81e1e;--danger-soft:rgba(200,30,30,0.09);
-  --shadow-sm:0 1px 3px rgba(0,0,0,0.05);
-  --shadow-md:0 10px 28px rgba(0,0,0,0.07),0 1px 3px rgba(0,0,0,0.04);
-  --radius-xl:20px;--radius-lg:14px;--radius-md:10px;
+  --bg:#f3f1ec;
+  --surface:#ffffff;
+  --surface-2:#f7f5f0;
+  --surface-3:#ece8df;
+  --ink:#141e30;
+  --muted:#616b7c;
+  --navy:#0e2444;
+  --navy-2:#1c3d6e;
+  --gold:#c59638;
+  --gold-soft:rgba(197,150,56,0.14);
+  --gold-border:rgba(197,150,56,0.42);
+  --line:rgba(14,36,68,0.10);
+  --line-strong:rgba(14,36,68,0.18);
+  --accent:#1a4b8c;
+  --accent-soft:rgba(26,75,140,0.09);
+  --success:#15803d;
+  --success-soft:rgba(21,128,61,0.12);
+  --danger:#b91c1c;
+  --danger-soft:rgba(185,28,28,0.10);
+  --shadow-sm:0 2px 6px rgba(14,36,68,0.05);
+  --shadow-md:0 14px 36px rgba(14,36,68,0.08),0 2px 6px rgba(14,36,68,0.04);
+  --radius-xl:22px;--radius-lg:16px;--radius-md:11px;
 }
 html[data-theme="dark"]{
-  --bg:#000000;--surface:#161618;--surface-2:#242426;--glass:rgba(22,22,24,0.88);
-  --ink:#f5f5f7;--muted:#98989d;--line:rgba(255,255,255,0.11);--line-strong:rgba(255,255,255,0.20);
-  --accent:#0a84ff;--accent-soft:rgba(10,132,255,0.18);
-  --success:#30d158;--success-soft:rgba(48,209,88,0.16);
-  --warn:#ff9f0a;--warn-soft:rgba(255,159,10,0.18);
-  --danger:#ff453a;--danger-soft:rgba(255,69,58,0.18);
-  --shadow-sm:0 1px 3px rgba(0,0,0,0.4);
-  --shadow-md:0 12px 32px rgba(0,0,0,0.55);
+  --bg:#0b0f17;
+  --surface:#131926;
+  --surface-2:#1b2333;
+  --surface-3:#242e42;
+  --ink:#f1f5f9;
+  --muted:#94a3b8;
+  --navy:#0b1629;
+  --navy-2:#162b4d;
+  --gold:#e2b659;
+  --gold-soft:rgba(226,182,89,0.16);
+  --gold-border:rgba(226,182,89,0.40);
+  --line:rgba(255,255,255,0.09);
+  --line-strong:rgba(255,255,255,0.18);
+  --accent:#60a5fa;
+  --accent-soft:rgba(96,165,250,0.15);
+  --success:#4ade80;
+  --success-soft:rgba(74,222,128,0.15);
+  --danger:#f87171;
+  --danger-soft:rgba(248,113,113,0.16);
+  --shadow-sm:0 2px 8px rgba(0,0,0,0.4);
+  --shadow-md:0 16px 40px rgba(0,0,0,0.6);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg);scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
-  margin:0 auto;max-width:1420px;background:var(--bg);color:var(--ink);
+  margin:0 auto;max-width:1460px;background:var(--bg);color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size:15px;line-height:1.45;
-  padding-top:max(10px,env(safe-area-inset-top));
-  padding-left:max(12px,env(safe-area-inset-left));
-  padding-right:max(12px,env(safe-area-inset-right));
-  padding-bottom:calc(88px + env(safe-area-inset-bottom));
+  padding-top:max(12px,env(safe-area-inset-top));
+  padding-left:max(14px,env(safe-area-inset-left));
+  padding-right:max(14px,env(safe-area-inset-right));
+  padding-bottom:calc(90px + env(safe-area-inset-bottom));
 }
 button,input,select,textarea{font-family:inherit;color:inherit}
-button{cursor:pointer;touch-action:manipulation;transition:all .15s ease}
-button:active{transform:scale(0.98)}
+button{cursor:pointer;touch-action:manipulation;transition:all .16s ease}
+button:active{transform:scale(0.97)}
 .hidden{display:none!important}
 
-/* Header */
+/* --- Luxury Executive Header Banner --- */
 .app-header{
-  background:var(--glass);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
-  border:1px solid var(--line);border-radius:var(--radius-xl);
-  padding:13px 16px;margin-bottom:12px;box-shadow:var(--shadow-md);
+  position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#0a1930 0%,#15325e 58%,#1e477f 100%);
+  color:#fff;border-radius:var(--radius-xl);
+  padding:18px 22px 16px;margin-bottom:14px;
+  box-shadow:0 16px 38px rgba(10,25,48,0.22);
+  border:1px solid rgba(212,168,79,0.35);
 }
-.head-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
-.brand{display:flex;align-items:center;gap:10px}
-.logo-badge{
-  width:40px;height:40px;border-radius:12px;
-  background:linear-gradient(145deg,#1d4ed8,#0a84ff,#111827);
-  color:#fff;font-weight:800;font-size:13px;
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 3px 10px rgba(10,132,255,0.28);
+.app-header::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:3.5px;
+  background:linear-gradient(90deg,transparent 0%,#d4a84f 22%,#f5d78e 50%,#d4a84f 78%,transparent 100%);
 }
-.brand h1{margin:0;font-size:1.22rem;font-weight:750;letter-spacing:-0.02em}
-.sub-date{font-size:0.82rem;color:var(--muted);margin-top:2px}
-.head-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.icon-btn{
-  min-height:36px;padding:6px 12px;border-radius:999px;
-  border:1px solid var(--line-strong);background:var(--surface-2);
-  font-size:0.82rem;font-weight:650;display:inline-flex;align-items:center;gap:5px;
+.head-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:14px}
+.logo-emblem{
+  width:48px;height:48px;border-radius:14px;flex:0 0 auto;
+  background:linear-gradient(145deg,#12294d,#0b1930);
+  border:1.5px solid rgba(226,182,89,0.75);
+  box-shadow:0 4px 14px rgba(0,0,0,0.35);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  line-height:1;
 }
-.icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+.logo-emblem span:first-child{font-weight:900;font-size:15px;letter-spacing:.04em;color:#fff}
+.logo-emblem span:last-child{font-size:8.5px;font-weight:800;letter-spacing:.14em;color:#ecc469;margin-top:2px}
+.brand-text h1{
+  margin:0;font-size:1.38rem;font-weight:800;letter-spacing:.01em;color:#fff;
+  display:flex;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.pro-tag{
+  font-size:0.66rem;font-weight:800;letter-spacing:.1em;
+  padding:3px 9px;border-radius:999px;
+  background:linear-gradient(135deg,#d4a84f,#f1cf7a);color:#14213d;
+}
+.sub-date{font-size:0.84rem;color:rgba(255,255,255,0.82);margin-top:3px;font-weight:500}
+.head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hdr-btn{
+  min-height:38px;padding:7px 14px;border-radius:999px;
+  border:1px solid rgba(255,255,255,0.22);
+  background:rgba(255,255,255,0.11);color:#fff;
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  font-size:0.82rem;font-weight:650;display:inline-flex;align-items:center;gap:6px;
+}
+.hdr-btn:hover{background:rgba(255,255,255,0.22);border-color:rgba(226,182,89,0.7)}
+.hdr-btn.gold{
+  background:linear-gradient(135deg,#d4a84f,#e9c770);color:#10223e;border-color:#f3d88c;
+  font-weight:750;box-shadow:0 4px 14px rgba(212,168,79,0.35);
+}
+.hdr-btn.gold:hover{filter:brightness(1.06)}
 
-/* Tabs */
+/* --- Navigation Tabs --- */
 .tabs{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
-  background:var(--surface-2);border:1px solid var(--line);
-  border-radius:14px;padding:4px;margin-bottom:12px;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:16px;padding:5px;margin-bottom:12px;box-shadow:var(--shadow-sm);
 }
 .tabs button{
-  min-height:40px;border:0;border-radius:10px;background:transparent;
-  color:var(--muted);font-size:0.9rem;font-weight:700;
+  min-height:42px;border:0;border-radius:11px;background:transparent;
+  color:var(--muted);font-size:0.92rem;font-weight:700;
 }
 .tabs button.active{
-  background:var(--surface);color:var(--ink);
-  box-shadow:0 2px 8px rgba(0,0,0,0.09);
+  background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;
+  box-shadow:0 4px 14px rgba(14,36,68,0.22);
 }
 
-/* Control bar */
+/* --- Settings Drawer --- */
+.drawer{
+  background:var(--surface);border:1px solid var(--gold-border);border-radius:var(--radius-xl);
+  padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow-md);
+  display:grid;gap:14px;
+}
+.drawer-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.drawer-field{display:grid;gap:4px;font-size:0.78rem;font-weight:700;color:var(--muted)}
+.drawer-field input{
+  min-height:38px;padding:7px 12px;border-radius:10px;
+  border:1px solid var(--line-strong);background:var(--surface-2);font-size:0.9rem;font-weight:650;color:var(--ink);
+}
+.theme-strip{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.theme-chip{
+  min-height:36px;padding:5px 13px;border-radius:999px;
+  border:1.5px solid var(--line-strong);background:var(--surface-2);
+  font-size:0.8rem;font-weight:700;display:inline-flex;align-items:center;gap:7px;
+}
+.theme-chip.active{border-color:var(--gold);background:var(--gold-soft);color:var(--ink);box-shadow:0 0 0 2px var(--gold-soft)}
+.theme-swatch{width:14px;height:14px;border-radius:999px;display:inline-block;border:1px solid rgba(0,0,0,0.18)}
+.drawer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:8px}
+.drawer-grid button,.drawer-grid label{
+  min-height:42px;padding:8px 12px;border-radius:11px;
+  border:1px solid var(--line-strong);background:var(--surface-2);
+  font-size:0.84rem;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;
+}
+.drawer-grid button:hover,.drawer-grid label:hover{border-color:var(--gold);color:var(--accent)}
+
+/* --- Control Bar --- */
 .control-card{
   background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);
-  padding:11px 14px;margin-bottom:12px;box-shadow:var(--shadow-sm);
+  padding:12px 16px;margin-bottom:14px;box-shadow:var(--shadow-sm);
   display:grid;gap:10px;
 }
 .month-nav{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px}
-.month-pill{text-align:center;font-size:1rem;font-weight:750}
+.nav-pill{
+  min-height:36px;padding:6px 14px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--surface-2);
+  font-size:0.82rem;font-weight:700;
+}
+.nav-pill:hover{border-color:var(--navy-2);color:var(--accent)}
+.month-pill{text-align:center;font-size:1.06rem;font-weight:800;letter-spacing:-0.01em}
 .search-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
 .search-input{
-  flex:1 1 260px;min-height:38px;padding:7px 12px;border-radius:10px;
+  flex:1 1 260px;min-height:38px;padding:7px 14px;border-radius:11px;
   border:1px solid var(--line-strong);background:var(--surface-2);font-size:15px;
 }
 .filter-pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
@@ -109,142 +194,182 @@ button:active{transform:scale(0.98)}
   border:1px solid var(--line-strong);background:transparent;color:var(--muted);
   font-size:0.8rem;font-weight:650;
 }
-.filter-btn.active{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.filter-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
 .mode-toggle{
   display:inline-flex;background:var(--surface-2);border:1px solid var(--line);
   border-radius:999px;padding:2px;gap:2px;
 }
 .mode-toggle button{
   border:0;background:transparent;padding:4px 10px;border-radius:999px;
-  font-size:0.78rem;font-weight:650;color:var(--muted);
+  font-size:0.78rem;font-weight:700;color:var(--muted);
 }
-.mode-toggle button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,0.1)}
+.mode-toggle button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,0.12)}
 
-/* Tools Drawer */
-.drawer{
-  background:var(--surface);border:1px solid var(--line-strong);border-radius:var(--radius-xl);
-  padding:14px;margin-bottom:12px;box-shadow:var(--shadow-md);
-  display:grid;gap:12px;
-}
-.drawer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
-.drawer-grid button,.drawer-grid label{
-  min-height:42px;padding:8px 12px;border-radius:11px;
-  border:1px solid var(--line-strong);background:var(--surface-2);
-  font-size:0.84rem;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;
-}
-.drawer-grid button:hover,.drawer-grid label:hover{border-color:var(--accent);color:var(--accent)}
-
-/* Week Card — ONE unified table per week with THỨ / NGÀY column */
+/* --- Luxury Week Card --- */
 .week-card{
   background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-xl);
-  margin-bottom:20px;box-shadow:var(--shadow-md);overflow:hidden;
+  margin-bottom:22px;box-shadow:var(--shadow-md);overflow:hidden;
 }
 .week-head{
-  background:var(--surface-2);border-bottom:1px solid var(--line);
-  padding:11px 14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;
+  background:linear-gradient(90deg,var(--surface-2),var(--surface));
+  border-bottom:2px solid var(--gold-border);
+  padding:12px 16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
 }
-.week-title-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.week-dot{width:10px;height:10px;border-radius:999px;display:inline-block}
+.week-title-wrap{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.week-accent-bar{width:5px;height:26px;border-radius:99px;background:linear-gradient(180deg,#d4a84f,#1c3d6e)}
 .week-name-input{
-  border:1px solid transparent;background:transparent;font-weight:750;font-size:1rem;
-  padding:2px 6px;border-radius:7px;width:185px;max-width:55vw;
+  border:1px solid transparent;background:transparent;font-weight:800;font-size:1.05rem;
+  padding:2px 7px;border-radius:8px;width:165px;max-width:50vw;letter-spacing:.01em;
 }
-.week-name-input:hover,.week-name-input:focus{border-color:var(--line-strong);background:var(--surface)}
-.week-range-text{font-size:0.84rem;color:var(--muted);font-weight:600}
+.week-name-input:hover,.week-name-input:focus{border-color:var(--gold);background:var(--surface)}
+.week-range-text{
+  font-size:0.82rem;color:var(--muted);font-weight:650;
+  padding:3px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);
+}
 .week-actions{display:flex;gap:6px;flex-wrap:wrap}
 .mini-btn{
-  min-height:32px;padding:4px 10px;border-radius:999px;
+  min-height:34px;padding:5px 12px;border-radius:999px;
   border:1px solid var(--line-strong);background:var(--surface);
-  font-size:0.78rem;font-weight:650;display:inline-flex;align-items:center;gap:4px;
+  font-size:0.8rem;font-weight:700;display:inline-flex;align-items:center;gap:5px;
 }
-.mini-btn:hover{border-color:var(--accent);color:var(--accent)}
-.mini-btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.mini-btn:hover{border-color:var(--gold);color:var(--accent)}
+.mini-btn.primary{
+  background:linear-gradient(135deg,#0e2444,#1e477f);color:#fff;border-color:#0e2444;
+  box-shadow:0 4px 12px rgba(14,36,68,0.22);
+}
+.mini-btn.primary:hover{filter:brightness(1.1);color:#fff}
 
+/* --- Unified 9-Column Executive Table --- */
 .week-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-table.lct-table{width:100%;min-width:1080px;border-collapse:collapse;table-layout:fixed}
+table.lct-table{width:100%;min-width:1120px;border-collapse:collapse;table-layout:fixed}
 table.lct-table th,table.lct-table td{
-  border:1px solid var(--line);padding:6px;vertical-align:top;
+  border:1px solid var(--line);padding:6px 7px;vertical-align:top;
 }
-table.lct-table th{
-  background:var(--surface-2);color:var(--muted);
-  font-size:0.72rem;font-weight:750;text-transform:uppercase;text-align:center;line-height:1.3;
-  padding:9px 5px;
+table.lct-table thead th{
+  background:var(--navy);color:#fff;
+  font-size:0.72rem;font-weight:750;text-transform:uppercase;text-align:center;line-height:1.32;
+  padding:10px 6px;border-color:rgba(255,255,255,0.14);letter-spacing:.03em;
 }
 table.lct-table td.day-col{
-  text-align:center;vertical-align:middle;background:var(--surface);
-  border-right:1.5px solid var(--line-strong);padding:8px 6px;
+  text-align:center;vertical-align:middle;background:var(--surface-2);
+  border-right:1.5px solid var(--line-strong);padding:9px 6px;
 }
-table.lct-table td.day-col.is-general{background:var(--warn-soft)}
-table.lct-table td.day-col.is-today{background:var(--accent-soft);box-shadow:inset 4px 0 0 var(--accent)}
+table.lct-table td.day-col.is-general{
+  background:var(--gold-soft);box-shadow:inset 4px 0 0 var(--gold);
+}
+table.lct-table td.day-col.is-today{
+  background:var(--accent-soft);box-shadow:inset 4px 0 0 var(--accent);
+}
 .day-name-txt{font-weight:800;font-size:0.88rem;color:var(--ink)}
-.day-date-txt{font-size:0.8rem;font-weight:700;color:var(--accent);margin-top:2px}
-.day-col.is-general .day-date-txt{color:var(--warn)}
+.day-date-txt{font-size:0.78rem;font-weight:700;color:var(--accent);margin-top:2px}
+.day-col.is-general .day-date-txt{color:var(--gold)}
 .today-tag{
-  display:inline-block;margin-bottom:3px;padding:1px 7px;border-radius:999px;
-  background:var(--accent);color:#fff;font-size:0.64rem;font-weight:800;letter-spacing:.04em;
+  display:inline-block;margin-bottom:4px;padding:2px 8px;border-radius:999px;
+  background:var(--accent);color:#fff;font-size:0.62rem;font-weight:800;letter-spacing:.05em;
 }
 .add-day-row-btn{
-  margin-top:6px;padding:3px 8px;border-radius:999px;
+  margin-top:7px;padding:3px 9px;border-radius:999px;
   border:1px solid var(--line-strong);background:var(--surface);
   font-size:0.72rem;font-weight:700;color:var(--ink);
 }
-.add-day-row-btn:hover{border-color:var(--accent);color:var(--accent)}
+.add-day-row-btn:hover{border-color:var(--gold);color:var(--accent)}
 
 table.lct-table tr.day-first td{border-top:2px solid var(--line-strong)}
 table.lct-table td.stt-col{
-  text-align:center;font-weight:700;color:var(--muted);vertical-align:middle;font-size:0.82rem;
+  text-align:center;font-weight:750;color:var(--muted);vertical-align:middle;font-size:0.84rem;
 }
 table.lct-table textarea,table.lct-table input.cell-in{
-  width:100%;border:0;background:transparent;color:var(--ink);
-  font-size:0.87rem;line-height:1.4;padding:3px 4px;border-radius:6px;resize:vertical;
+  width:100%;border:0;background:transparent;
+  font-size:0.88rem;line-height:1.42;padding:3px 4px;border-radius:6px;resize:vertical;
 }
 table.lct-table textarea{min-height:46px}
 table.lct-table textarea:focus,table.lct-table input.cell-in:focus{
-  background:var(--surface-2);outline:1.5px solid var(--accent);
+  background:rgba(255,255,255,0.65);outline:1.5px solid var(--gold);
 }
-tr.row-urgent textarea,tr.row-urgent input.cell-in{color:var(--danger);font-weight:650}
-tr.row-urgent td:not(.day-col){background:var(--danger-soft)}
+html[data-theme="dark"] table.lct-table textarea:focus,
+html[data-theme="dark"] table.lct-table input.cell-in:focus{
+  background:rgba(0,0,0,0.28);
+}
+
+/* Row Rich Text Styles */
+tr.fmt-bold textarea,tr.fmt-bold input.cell-in{font-weight:750}
+tr.fmt-italic textarea,tr.fmt-italic input.cell-in{font-style:italic}
 tr.row-done textarea,tr.row-done input.cell-in{text-decoration:line-through;opacity:.5}
-tr.row-hidden{display:none!important}
 
-.row-tools{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:3px 2px 0}
-.row-tools button{
-  min-height:24px;padding:2px 7px;border-radius:999px;
-  border:1px solid var(--line-strong);background:var(--surface-2);
-  font-size:0.7rem;font-weight:650;
+/* Compact Inline Format Bar per Row */
+.row-fmt-bar{
+  display:flex;align-items:center;gap:4px;flex-wrap:wrap;
+  margin-top:5px;padding-top:5px;border-top:1px dashed var(--line);
 }
-.row-tools button.is-done{background:var(--success-soft);color:var(--success);border-color:rgba(36,138,61,0.35)}
-.row-tools button.is-urgent{background:var(--danger-soft);color:var(--danger);border-color:rgba(200,30,30,0.35)}
+.fmt-btn{
+  min-width:24px;height:24px;padding:0 6px;border-radius:6px;
+  border:1px solid var(--line-strong);background:var(--surface);
+  font-size:0.72rem;font-weight:700;color:var(--ink);
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.fmt-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.fmt-btn.done-on{background:var(--success-soft);color:var(--success);border-color:rgba(21,128,61,0.35)}
+.fmt-sep{width:1px;height:14px;background:var(--line-strong);margin:0 2px}
+.swatch-dot{
+  width:17px;height:17px;border-radius:999px;padding:0;
+  border:1.5px solid rgba(0,0,0,0.22);display:inline-block;
+}
+.swatch-dot.active{outline:2px solid var(--gold);outline-offset:1px;transform:scale(1.12)}
+.bg-dot{
+  width:17px;height:17px;border-radius:5px;padding:0;
+  border:1.5px solid rgba(0,0,0,0.22);display:inline-flex;align-items:center;justify-content:center;
+  font-size:10px;color:#64748b;
+}
+.bg-dot.active{outline:2px solid var(--navy);outline-offset:1px}
 
-/* Month View */
-.month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.dow-head{text-align:center;font-size:0.76rem;font-weight:750;color:var(--muted);padding:4px 0}
+/* --- Month & Stats Views --- */
+.month-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.dow-head{text-align:center;font-size:0.78rem;font-weight:800;color:var(--muted);padding:4px 0}
 .m-cell{
-  min-height:92px;padding:7px;border-radius:12px;border:1px solid var(--line);
+  min-height:94px;padding:8px;border-radius:13px;border:1px solid var(--line);
   background:var(--surface);text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;
+  box-shadow:var(--shadow-sm);
 }
 .m-cell.other{opacity:.42}
-.m-cell.is-today{border:2px solid var(--accent);background:var(--accent-soft)}
-.m-cell .m-num{font-weight:750;font-size:0.9rem}
-.m-cell .m-cnt{font-size:0.72rem;font-weight:700;color:var(--accent)}
+.m-cell.is-today{border:2px solid var(--gold);background:var(--gold-soft)}
+.m-cell .m-num{font-weight:800;font-size:0.94rem}
+.m-cell .m-cnt{font-size:0.72rem;font-weight:750;color:var(--accent)}
 .m-cell .m-prev{font-size:0.72rem;color:var(--muted);overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
 
-/* Stats View */
-.stats-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:14px}
-.stat-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
-.stat-card strong{display:block;font-size:1.7rem;color:var(--accent)}
+.stats-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.stat-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;text-align:center;box-shadow:var(--shadow-sm)}
+.stat-card strong{display:block;font-size:1.9rem;color:var(--navy-2)}
+html[data-theme="dark"] .stat-card strong{color:var(--gold)}
+
+/* --- Live PNG Preview & Desktop Install Modal --- */
+.modal-bg{
+  position:fixed;inset:0;z-index:1000;background:rgba(9,16,30,0.68);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;padding:14px;
+}
+.modal-box{
+  width:min(100%,1020px);max-height:92dvh;overflow-y:auto;
+  background:var(--surface);border:1px solid var(--gold-border);
+  border-radius:22px;padding:18px 20px;box-shadow:0 24px 60px rgba(0,0,0,0.45);
+  display:grid;gap:14px;
+}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.modal-head h3{margin:0;font-size:1.08rem;font-weight:800}
+.preview-img-wrap{
+  background:var(--surface-2);border:1px solid var(--line);border-radius:14px;
+  padding:10px;text-align:center;max-height:58dvh;overflow:auto;
+}
+.preview-img-wrap img{max-width:100%;height:auto;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.16)}
 
 /* Print View */
-.print-paper{
-  background:#fff;color:#000;padding:14px;font-family:"Times New Roman",serif;
-}
-.print-paper h2{margin:0 0 4px;text-align:center;font-size:15pt;font-weight:bold;text-transform:uppercase}
-.print-paper .p-range{text-align:center;font-size:12pt;margin-bottom:10px}
+.print-paper{background:#fff;color:#000;padding:10px;font-family:"Times New Roman",serif}
+.print-paper .p-unit{text-align:center;font-size:11.5pt;font-weight:bold;text-transform:uppercase;color:#333;margin-bottom:2px}
+.print-paper h2{margin:0 0 3px;text-align:center;font-size:15pt;font-weight:bold;text-transform:uppercase}
+.print-paper .p-range{text-align:center;font-size:12pt;font-style:italic;margin-bottom:10px}
 .print-table{width:100%;border-collapse:collapse;font-size:10.5pt;color:#000;table-layout:fixed}
-.print-table th,.print-table td{border:1px solid #000;padding:4px 5px;vertical-align:middle;overflow-wrap:anywhere}
-.print-table th{text-align:center;font-weight:bold;background:#f4f6f9}
-.print-table td.p-day{text-align:center;font-weight:bold;background:#fafafa}
-.print-table tr.p-urgent td:not(.p-day){color:#c00000}
+.print-table th,.print-table td{border:1px solid #1e293b;padding:4px 5px;vertical-align:middle;overflow-wrap:anywhere}
+.print-table th{text-align:center;font-weight:bold;color:#fff}
+.print-table td.p-day{text-align:center;font-weight:bold}
 
 /* Floating Quick Nav */
 .quick-nav{
@@ -252,18 +377,18 @@ tr.row-hidden{display:none!important}
   bottom:calc(16px + env(safe-area-inset-bottom));z-index:200;display:flex;gap:8px;
 }
 .quick-nav button{
-  height:40px;padding:0 14px;border-radius:999px;
-  border:1px solid var(--line-strong);background:var(--glass);
-  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
-  font-size:0.82rem;font-weight:700;box-shadow:0 6px 20px rgba(0,0,0,0.16);
+  height:42px;padding:0 15px;border-radius:999px;
+  border:1px solid var(--line-strong);background:var(--surface);
+  font-size:0.82rem;font-weight:750;box-shadow:0 8px 22px rgba(0,0,0,0.16);
 }
-.quick-nav button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.quick-nav button.primary{background:linear-gradient(135deg,#0e2444,#1d4ed8);color:#fff;border-color:#0e2444}
 
 #toast{
   position:fixed;left:50%;transform:translateX(-50%);
-  bottom:calc(20px + env(safe-area-inset-bottom));z-index:999;
-  background:rgba(24,24,27,0.94);color:#fff;padding:10px 18px;
-  border-radius:999px;font-size:0.84rem;font-weight:650;display:none;max-width:92vw;text-align:center;
+  bottom:calc(22px + env(safe-area-inset-bottom));z-index:1200;
+  background:rgba(14,36,68,0.96);color:#fff;border:1px solid rgba(212,168,79,0.5);
+  padding:11px 20px;border-radius:999px;font-size:0.85rem;font-weight:650;
+  display:none;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,0.3);
 }
 
 @page{size:A4 landscape;margin:9mm}
@@ -272,6 +397,7 @@ tr.row-hidden{display:none!important}
   #printRoot{display:block!important}
   .print-paper{padding:0}
   .print-table tr{break-inside:avoid;page-break-inside:avoid}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
 }
 </style>
 </head>
@@ -280,25 +406,32 @@ tr.row-hidden{display:none!important}
 <header class="app-header">
   <div class="head-top">
     <div class="brand">
-      <div class="logo-badge">LCT</div>
-      <div>
-        <h1>Lịch Công Tác Tuần</h1>
+      <div class="logo-emblem" aria-hidden="true"><span>LCT</span><span>PRO</span></div>
+      <div class="brand-text">
+        <h1>Lịch Công Tác Tuần <span class="pro-tag">LUXURY</span></h1>
         <div id="todayText" class="sub-date"></div>
       </div>
     </div>
     <div class="head-actions">
-      <button type="button" id="themeBtn" class="icon-btn" title="Sáng / Tối">🌙</button>
-      <button type="button" id="drawerBtn" class="icon-btn">🧰 Sao lưu &amp; Cài đặt</button>
+      <button type="button" id="installDesktopBtn" class="hdr-btn gold">💻 Cài ra Desktop</button>
+      <button type="button" id="themeBtn" class="hdr-btn" title="Chế độ Sáng / Tối">🌙</button>
+      <button type="button" id="drawerBtn" class="hdr-btn">⚙️ Thiết lập &amp; Sao lưu</button>
     </div>
   </div>
 </header>
 
 <section id="toolsDrawer" class="drawer hidden">
-  <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
-    <label style="font-size:0.84rem;font-weight:700">Năm học:
-      <input type="text" id="schoolYearInput" value="2026 - 2027" style="margin-left:6px;padding:6px 10px;border-radius:8px;border:1px solid var(--line-strong);background:var(--surface-2);width:130px;font-weight:700">
+  <div class="drawer-inputs">
+    <label class="drawer-field">Tên trường / đơn vị (hiện trên đầu ảnh xuất)
+      <input type="text" id="unitNameInput" placeholder="VD: TRƯỜNG THPT ...">
     </label>
-    <span style="font-size:0.8rem;color:var(--muted)">(Tự hiện trên tiêu đề khi xuất ảnh Zalo, Word và In/PDF)</span>
+    <label class="drawer-field">Năm học
+      <input type="text" id="schoolYearInput" value="2026 - 2027">
+    </label>
+  </div>
+  <div>
+    <div style="font-size:0.78rem;font-weight:750;color:var(--muted);margin-bottom:7px">BẢNG MÀU SANG TRỌNG KHI XUẤT ẢNH ZALO / WORD / PDF</div>
+    <div class="theme-strip" id="exportThemeBar"></div>
   </div>
   <div class="drawer-grid">
     <button type="button" id="loadSampleBtn">📌 Nạp mẫu Tuần 12 (23/11–28/11)</button>
@@ -316,9 +449,9 @@ tr.row-hidden{display:none!important}
 
 <section id="controlCard" class="control-card">
   <div class="month-nav">
-    <button type="button" id="prevMonthBtn" class="icon-btn">‹ Tháng trước</button>
+    <button type="button" id="prevMonthBtn" class="nav-pill">‹ Tháng trước</button>
     <div id="monthTitle" class="month-pill"></div>
-    <button type="button" id="nextMonthBtn" class="icon-btn">Tháng sau ›</button>
+    <button type="button" id="nextMonthBtn" class="nav-pill">Tháng sau ›</button>
   </div>
   <div class="search-row">
     <input type="search" id="searchInput" class="search-input" placeholder="Tìm nội dung, người chỉ đạo, người phụ trách, sản phẩm…">
@@ -329,7 +462,7 @@ tr.row-hidden{display:none!important}
       </div>
       <button type="button" class="filter-btn active" data-f="all">Tất cả</button>
       <button type="button" class="filter-btn" data-f="pending">Chưa xong</button>
-      <button type="button" class="filter-btn" data-f="urgent">Chữ đỏ</button>
+      <button type="button" class="filter-btn" data-f="colored">Có tô màu / Đậm</button>
     </div>
   </div>
 </section>
@@ -338,6 +471,40 @@ tr.row-hidden{display:none!important}
 <section id="monthView" class="hidden"></section>
 <section id="statsView" class="hidden"></section>
 <div id="printRoot" class="hidden"></div>
+
+<!-- Live PNG Preview Modal -->
+<div id="pngModal" class="modal-bg hidden" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="pngModalTitle">🖼️ Xem trước ảnh Lịch Công Tác</h3>
+      <button type="button" id="pngModalClose" class="mini-btn">✕ Đóng</button>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <div class="theme-strip" id="modalThemeBar"></div>
+      <label style="font-size:0.82rem;font-weight:650;display:inline-flex;align-items:center;gap:6px;cursor:pointer">
+        <input type="checkbox" id="pngShowEmptyDays" checked> Hiện cả ngày trống trong tuần
+      </label>
+    </div>
+    <div class="preview-img-wrap">
+      <img id="pngPreviewImg" alt="Xem trước ảnh Lịch Công Tác">
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end">
+      <button type="button" id="pngDownloadOnlyBtn" class="mini-btn">⬇ Chỉ tải ảnh (.png)</button>
+      <button type="button" id="pngShareCopyBtn" class="mini-btn primary" style="padding:9px 18px;font-size:0.88rem">📲 Tải ảnh &amp; Chép dán Zalo (Ctrl + V)</button>
+    </div>
+  </div>
+</div>
+
+<!-- Desktop & iOS Install Guide Modal -->
+<div id="installModal" class="modal-bg hidden" role="dialog" aria-modal="true">
+  <div class="modal-box" style="max-width:560px">
+    <div class="modal-head">
+      <h3>💻 Đưa logo Lịch Công Tác ra màn hình Desktop</h3>
+      <button type="button" id="installModalClose" class="mini-btn">✕ Đóng</button>
+    </div>
+    <div id="installModalBody" style="font-size:0.9rem;line-height:1.6"></div>
+  </div>
+</div>
 
 <div class="quick-nav">
   <button type="button" id="jumpTodayBtn" class="primary">↓ Hôm nay</button>
@@ -351,9 +518,8 @@ tr.row-hidden{display:none!important}
 'use strict';
 
 const STORE_KEY = 'lct_truonghoc_v4_data';
-const SAMPLE_W12 = {"W_2026-11-23": [{"c": ["- Học văn hoá theo PCCM và TKB mới.\n- Ngày 23/11 K11 và K10 trường chính nghỉ, dạy bù vào ngày 28/11.\n- Ngày 24/11 toàn trường nghỉ theo kế hoạch.", "Cả tuần", "BGH", "Tổ trưởng CMNV", "CBGVNV HS", "Tiết/môn/bài dạy", ""], "done": false, "urgent": false}, {"c": ["Tiếp tục sửa chữa CSVC chăm sóc cảnh quan.", "Cả tuần", "BGH", "Theo phân công", "Theo phân công", "Hồ sơ, kết quả thực tế", ""], "done": false, "urgent": false}, {"c": ["Tiếp tục bồi dưỡng HSG, chuẩn bị tham gia tài năng TA, phụ đạo HS tại phân hiệu.", "Cả tuần", "BGH", "TTCM", "GV liên quan", "Tiết/bài dạy", ""], "done": false, "urgent": false}, {"c": ["Rà soát điều chỉnh dự toán 2026.", "21/11", "BGH", "Đào Duy Lực", "Hồng KT", "Hồ sơ, số liệu", ""], "done": false, "urgent": false}], "2026-11-23": [{"c": ["Tham gia bài viết kỉ yếu hội thảo về văn hoá sử dụng AI của Sở", "23/11", "BGH", "Huỳnh Văn Tâm", "", "Bài viết", ""], "done": false, "urgent": false}, {"c": ["Lập hướng dẫn nâng bậc lương trước thời hạn năm 2026.", "23/11", "BCH ĐU, BGH", "Đào Duy Lực", "Văn thư", "Văn bản hướng dẫn", ""], "done": false, "urgent": true}], "2026-11-24": [{"c": ["Lập kế hoạch về cải tiến chất lượng giáo dục năm học 2026-2027, Quyết định thành lập hội đồng tự đánh giá, phân công nhiệm vụ.", "24/11", "BGH", "Nguyễn Vĩnh Thái", "CBGVNV liên quan", "Quyết định, kế hoạch", ""], "done": false, "urgent": false}, {"c": ["Kế hoạch bình đẳng giới theo CV 8286", "24/11", "BGH", "Theo kế hoạch", "Theo kế hoạch", "Kế hoạch", ""], "done": false, "urgent": false}], "2026-11-25": [{"c": ["Báo cáo các hoạt động hưởng ứng ngày pháp luật Việt Nam CV 4808.", "25/11", "BGH", "Tô Quốc An", "GVNV liên quan", "Báo cáo nộp sở", ""], "done": false, "urgent": false}, {"c": ["Thanh toán các khoản chi cho các hoạt động văn hoá năm 2026.", "25/11", "BGH", "Tô Quốc An", "Kế toán, GVNVHS liên quan", "Hồ sơ quyết toán", ""], "done": false, "urgent": false}, {"c": ["Báo cáo kết quả hỗ trợ gạo CV 8465", "25/11", "BGH", "Nguyễn T.Thanh Bình", "Hồng KT, GVCN liên quan", "Báo cáo, số liệu", ""], "done": false, "urgent": false}, {"c": ["Cá nhân CBGVNV đủ điều kiện, tiêu chuẩn nâng lương trước hạn nộp hồ sơ theo qui định.", "15h00 ngày 25/11", "BGH", "Đào Duy Lực", "CBGVNV liên quan", "Hồ sơ theo qui định", ""], "done": false, "urgent": true}], "2026-11-26": [{"c": ["Triển khai tài liệu an toàn trên không gian mạng CV 8473.", "26/11", "BGH", "Tô Quốc An", "Đoàn TN, GVCN", "Tài liệu được phổ biến", ""], "done": false, "urgent": false}], "2026-11-27": [{"c": ["Lập danh sách CBGV tham gia bồi dưỡng về AI", "27/11", "BGH", "Theo phân công", "Theo phân công", "Danh sách", ""], "done": false, "urgent": false}, {"c": ["BCHĐU, BGH xét duyệt hồ sơ nâng bậc lương trước thời hạn", "17h00 ngày 27/11", "BCH ĐU, BGH", "Đào Duy Lực", "BCH ĐU, BGH", "Hồ sơ theo qui định", ""], "done": false, "urgent": true}], "2026-11-28": [{"c": ["Soạn thảo quy chế phối hợp nhà trường, gia đình, xã hội CV 8080.", "28/11", "BGH", "Tô Quốc An", "GVNV liên quan", "Quy chế được ban hành", ""], "done": false, "urgent": false}, {"c": ["Họp HĐSP tháng 12/2026", "19h00 ngày 28/11", "BGH", "BGH", "TTCM NV", "Biên bản họp", ""], "done": false, "urgent": true}]};
+const SAMPLE_W12 = {"W_2026-11-23": [{"c": ["- Học văn hoá theo PCCM và TKB mới.\n- Ngày 23/11 K11 và K10 trường chính nghỉ, dạy bù vào ngày 28/11.\n- Ngày 24/11 toàn trường nghỉ theo kế hoạch.", "Cả tuần", "BGH", "Tổ trưởng CMNV", "CBGVNV HS", "Tiết/môn/bài dạy", ""], "done": false, "bold": true, "italic": false, "color": "#111827", "bg": "#fef9c3"}, {"c": ["Tiếp tục sửa chữa CSVC chăm sóc cảnh quan.", "Cả tuần", "BGH", "Theo phân công", "Theo phân công", "Hồ sơ, kết quả thực tế", ""], "done": false, "bold": false, "italic": false, "color": "#111827", "bg": ""}, {"c": ["Tiếp tục bồi dưỡng HSG, chuẩn bị tham gia tài năng TA, phụ đạo HS tại phân hiệu.", "Cả tuần", "BGH", "TTCM", "GV liên quan", "Tiết/bài dạy", ""], "done": false, "bold": false, "italic": true, "color": "#1d4ed8", "bg": ""}, {"c": ["Rà soát điều chỉnh dự toán 2026.", "21/11", "BGH", "Đào Duy Lực", "Hồng KT", "Hồ sơ, số liệu", ""], "done": false, "bold": false, "italic": false, "color": "#111827", "bg": ""}], "2026-11-23": [{"c": ["Tham gia bài viết kỉ yếu hội thảo về văn hoá sử dụng AI của Sở", "23/11", "BGH", "Huỳnh Văn Tâm", "", "Bài viết", ""], "done": false, "bold": false, "italic": false, "color": "#111827", "bg": ""}, {"c": ["Lập hướng dẫn nâng bậc lương trước thời hạn năm 2026.", "23/11", "BCH ĐU, BGH", "Đào Duy Lực", "Văn thư", "Văn bản hướng dẫn", ""], "done": false, "bold": true, "italic": false, "color": "#b91c1c", "bg": "#fee2e2"}], "2026-11-24": [{"c": ["Lập kế hoạch về cải tiến chất lượng giáo dục năm học 2026-2027, Quyết định thành lập hội đồng tự đánh giá, phân công nhiệm vụ.", "24/11", "BGH", "Nguyễn Vĩnh Thái", "CBGVNV liên quan", "Quyết định, kế hoạch", ""], "done": false, "bold": false, "italic": false, "color": "#111827", "bg": ""}, {"c": ["Kế hoạch bình đẳng giới theo CV 8286", "24/11", "BGH", "Theo kế hoạch", "Theo kế hoạch", "Kế hoạch", ""], "done": false, "bold": false, "italic": false, "color": "#111827", "bg": ""}], "2026-11-25": [{"c": ["Báo cáo các hoạt động hưởng ứng ngày pháp luật Việt Nam CV 4808.", "25/11", "BGH", "Tô Quốc An", "GVNV liên quan", "Báo cáo nộp sở", ""], "done": false, "bold": false, "italic": false, "color": "#111827", "bg": ""}, {"c": ["Thanh toán các khoản chi cho các hoạt động văn hoá năm 2026.", "25/11", "BGH", "Tô Quốc An", "Kế toán, GVNVHS liên quan", "Hồ sơ quyết toán", ""], "done": false, "bold": false, "italic": false, "color": "#111827", "bg": ""}, {"c": ["Báo cáo kết quả hỗ trợ gạo CV 8465", "25/11", "BGH", "Nguyễn T.Thanh Bình", "Hồng KT, GVCN liên quan", "Báo cáo, số liệu", ""], "done": false, "bold": false, "italic": false, "color": "#047857", "bg": ""}, {"c": ["Cá nhân CBGVNV đủ điều kiện, tiêu chuẩn nâng lương trước hạn nộp hồ sơ theo qui định.", "15h00 ngày 25/11", "BGH", "Đào Duy Lực", "CBGVNV liên quan", "Hồ sơ theo qui định", ""], "done": false, "bold": true, "italic": false, "color": "#b91c1c", "bg": "#fee2e2"}], "2026-11-26": [{"c": ["Triển khai tài liệu an toàn trên không gian mạng CV 8473.", "26/11", "BGH", "Tô Quốc An", "Đoàn TN, GVCN", "Tài liệu được phổ biến", ""], "done": false, "bold": false, "italic": false, "color": "#1d4ed8", "bg": "#e0f2fe"}], "2026-11-27": [{"c": ["Lập danh sách CBGV tham gia bồi dưỡng về AI", "27/11", "BGH", "Theo phân công", "Theo phân công", "Danh sách", ""], "done": false, "bold": false, "italic": false, "color": "#111827", "bg": ""}, {"c": ["BCHĐU, BGH xét duyệt hồ sơ nâng bậc lương trước thời hạn", "17h00 ngày 27/11", "BCH ĐU, BGH", "Đào Duy Lực", "BCH ĐU, BGH", "Hồ sơ theo qui định", ""], "done": false, "bold": true, "italic": false, "color": "#b91c1c", "bg": "#fee2e2"}], "2026-11-28": [{"c": ["Soạn thảo quy chế phối hợp nhà trường, gia đình, xã hội CV 8080.", "28/11", "BGH", "Tô Quốc An", "GVNV liên quan", "Quy chế được ban hành", ""], "done": false, "bold": false, "italic": false, "color": "#111827", "bg": ""}, {"c": ["Họp HĐSP tháng 12/2026", "19h00 ngày 28/11", "BGH", "BGH", "TTCM NV", "Biên bản họp", ""], "done": false, "bold": true, "italic": false, "color": "#b91c1c", "bg": "#fef9c3"}]};
 const DAY_NAMES = ['Chủ nhật','Thứ Hai','Thứ Ba','Thứ Tư','Thứ Năm','Thứ Sáu','Thứ Bảy'];
-const WEEK_COLORS = ['#0071e3','#16a34a','#7c3aed','#ea580c','#0891b2','#dc2626'];
 const COL_HEADERS = [
   'Nội dung công việc',
   'Thời gian hoàn thành',
@@ -364,6 +530,69 @@ const COL_HEADERS = [
   'Đánh giá kết quả'
 ];
 
+// 5 executive text colors + 4 subtle row highlight colors
+const TEXT_COLORS = [
+  { id: '#111827', name: 'Đen mực' },
+  { id: '#b91c1c', name: 'Đỏ nổi bật' },
+  { id: '#1d4ed8', name: 'Xanh Navy' },
+  { id: '#047857', name: 'Xanh lục' },
+  { id: '#b45309', name: 'Nâu đồng' }
+];
+const ROW_BGS = [
+  { id: '', name: 'Không tô nền' },
+  { id: '#fef9c3', name: 'Vàng kem nhẹ' },
+  { id: '#fee2e2', name: 'Hồng phấn nhẹ' },
+  { id: '#e0f2fe', name: 'Xanh băng nhẹ' }
+];
+
+// 4 Luxury Export Themes
+const EXPORT_THEMES = {
+  navyGold: {
+    name: 'Navy – Vàng Gold',
+    grad1: '#0a1930', grad2: '#1b3f74',
+    accent: '#d4a84f', accentLight: '#f3d485',
+    thBg: '#132d54', thHex: '132D54',
+    dayBg: '#f0f4fa', dayHex: 'F0F4FA',
+    genBg: '#fdf6e3', genHex: 'FDF6E3',
+    dayBar: '#1c4587', genBar: '#c59638',
+    zebra: '#f9fafc', border: '#cbd5e1',
+    canvasBg: '#eceef2'
+  },
+  emerald: {
+    name: 'Ngọc Lục Bảo',
+    grad1: '#053b2e', grad2: '#0f766e',
+    accent: '#dfb35b', accentLight: '#f4d993',
+    thBg: '#0c5243', thHex: '0C5243',
+    dayBg: '#eef8f5', dayHex: 'EEF8F5',
+    genBg: '#fef9e7', genHex: 'FEF9E7',
+    dayBar: '#0f766e', genBar: '#d4a84f',
+    zebra: '#f7fbfa', border: '#bfd8d2',
+    canvasBg: '#e9f0ee'
+  },
+  burgundy: {
+    name: 'Đỏ Đô – Vàng Đồng',
+    grad1: '#590d22', grad2: '#9a1b34',
+    accent: '#dfb055', accentLight: '#f5d896',
+    thBg: '#7a1228', thHex: '7A1228',
+    dayBg: '#fdf2f4', dayHex: 'FDF2F4',
+    genBg: '#fef7e6', genHex: 'FEF7E6',
+    dayBar: '#9a1b34', genBar: '#c99335',
+    zebra: '#fdf9fa', border: '#e2c5cb',
+    canvasBg: '#f2ecee'
+  },
+  indigoSilver: {
+    name: 'Tím Than – Bạc',
+    grad1: '#17153b', grad2: '#3730a3',
+    accent: '#c7d2fe', accentLight: '#e0e7ff',
+    thBg: '#272363', thHex: '272363',
+    dayBg: '#f3f2fc', dayHex: 'F3F2FC',
+    genBg: '#eef2ff', genHex: 'EEF2FF',
+    dayBar: '#4338ca', genBar: '#6366f1',
+    zebra: '#f8f8fd', border: '#c9cae6',
+    canvasBg: '#ededf4'
+  }
+};
+
 const pad = n => String(n).padStart(2, '0');
 const dateKey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const mondayOf = d => { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() - (x.getDay() + 6) % 7); return x; };
@@ -372,7 +601,23 @@ const fmtShort = d => `${pad(d.getDate())}/${pad(d.getMonth()+1)}`;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 function emptyRow() {
-  return { c: ['','','','','','',''], done: false, urgent: false };
+  return { c: ['','','','','','',''], done: false, bold: false, italic: false, color: '#111827', bg: '' };
+}
+
+function normalizeRow(r) {
+  if (!r || typeof r !== 'object') return emptyRow();
+  const c = Array.isArray(r.c) ? Array.from({ length: 7 }, (_, i) => String(r.c[i] ?? '')) : ['','','','','','',''];
+  // Migrate v4/v5 urgent flag cleanly to bold red text
+  const color = r.color || (r.urgent ? '#b91c1c' : '#111827');
+  const bold = r.bold !== undefined ? Boolean(r.bold) : Boolean(r.urgent);
+  return {
+    c,
+    done: Boolean(r.done),
+    bold,
+    italic: Boolean(r.italic),
+    color,
+    bg: r.bg || ''
+  };
 }
 
 let db = (() => {
@@ -380,16 +625,22 @@ let db = (() => {
     const raw = localStorage.getItem(STORE_KEY);
     if (raw) {
       const p = JSON.parse(raw);
+      const normDays = {};
+      for (const [k, list] of Object.entries(p.days || {})) {
+        if (Array.isArray(list)) normDays[k] = list.map(normalizeRow);
+      }
       return {
+        unitName: p.unitName || '',
         schoolYear: p.schoolYear || '2026 - 2027',
         theme: p.theme || 'light',
-        daysPerWeek: p.daysPerWeek === 7 ? 7 : 6, // Mặc định T2-T7 như mẫu 23/11-28/11, có thể bật T2-CN
+        exportTheme: EXPORT_THEMES[p.exportTheme] ? p.exportTheme : 'navyGold',
+        daysPerWeek: p.daysPerWeek === 7 ? 7 : 6,
         weekTitles: p.weekTitles || {},
-        days: p.days || {}
+        days: normDays
       };
     }
   } catch(_) {}
-  return { schoolYear: '2026 - 2027', theme: 'light', daysPerWeek: 6, weekTitles: {}, days: {} };
+  return { unitName: '', schoolYear: '2026 - 2027', theme: 'light', exportTheme: 'navyGold', daysPerWeek: 6, weekTitles: {}, days: {} };
 })();
 
 let currentMonth = new Date();
@@ -398,6 +649,10 @@ let activeTab = 'week';
 let activeFilter = 'all';
 let searchQuery = '';
 let toastTimer = null;
+let deferredInstallPrompt = null;
+
+// Current PNG preview context
+let previewCtx = { wkStart: null, wi: 0, blob: null, filename: '', title: '' };
 
 function saveDB() {
   try { localStorage.setItem(STORE_KEY, JSON.stringify(db)); }
@@ -407,7 +662,7 @@ function showToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg; t.style.display = 'block';
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.style.display = 'none', 3200);
+  toastTimer = setTimeout(() => t.style.display = 'none', 3400);
 }
 
 function getRows(k) {
@@ -418,39 +673,63 @@ function getRows(k) {
 function hasContent(r) {
   return r && Array.isArray(r.c) && r.c.some(v => String(v || '').trim() !== '');
 }
+function isStyledRow(r) {
+  return r && (r.bold || r.italic || (r.color && r.color !== '#111827') || Boolean(r.bg));
+}
 
 function applyTheme() {
   const dark = db.theme === 'dark';
   document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
   document.getElementById('themeBtn').textContent = dark ? '☀️' : '🌙';
-  document.getElementById('metaThemeColor').setAttribute('content', dark ? '#000000' : '#f5f5f7');
-  document.getElementById('metaStatusBar').setAttribute('content', dark ? 'black-translucent' : 'default');
+  document.getElementById('metaThemeColor').setAttribute('content', dark ? '#0b0f17' : '#0e2444');
   document.querySelectorAll('[data-days]').forEach(b => b.classList.toggle('active', Number(b.dataset.days) === db.daysPerWeek));
+  renderThemeChips('exportThemeBar');
+  renderThemeChips('modalThemeBar');
+}
+
+function renderThemeChips(containerId) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.replaceChildren();
+  Object.entries(EXPORT_THEMES).forEach(([id, th]) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'theme-chip' + (db.exportTheme === id ? ' active' : '');
+    btn.innerHTML = `<span class="theme-swatch" style="background:linear-gradient(135deg,${th.grad1},${th.accent})"></span>${th.name}`;
+    btn.onclick = () => {
+      db.exportTheme = id;
+      saveDB();
+      renderThemeChips('exportThemeBar');
+      renderThemeChips('modalThemeBar');
+      if (!document.getElementById('pngModal').classList.contains('hidden') && previewCtx.wkStart) {
+        updatePngModalPreview();
+      }
+    };
+    el.appendChild(btn);
+  });
 }
 
 function renderHeader() {
   const now = new Date();
-  document.getElementById('todayText').textContent = `${DAY_NAMES[now.getDay()]}, ngày ${fmtVN(now)} · Năm học ${db.schoolYear}`;
+  const unitTxt = db.unitName ? `${db.unitName} · ` : '';
+  document.getElementById('todayText').textContent = `${unitTxt}${DAY_NAMES[now.getDay()]}, ngày ${fmtVN(now)} · Năm học ${db.schoolYear}`;
   document.getElementById('monthTitle').textContent = `Tháng ${pad(currentMonth.getMonth()+1)} / ${currentMonth.getFullYear()}`;
   document.getElementById('schoolYearInput').value = db.schoolYear;
+  document.getElementById('unitNameInput').value = db.unitName || '';
 }
 
 function getWeekMetaTitle(wkKey, idx) {
   return db.weekTitles[wkKey] || `TUẦN ${idx + 1}`;
 }
 
-// Build structured day groups for a week: Cả tuần + Thứ Hai..Thứ Bảy (or Chủ nhật)
-function buildWeekGroups(wkStart, forExport = false) {
+function buildWeekGroups(wkStart, forExport = false, includeEmptyDays = true) {
   const wkKey = 'W_' + dateKey(wkStart);
   const groups = [];
   const genRows = (db.days[wkKey] || []).filter(hasContent);
   if (!forExport || genRows.length > 0) {
     groups.push({
-      key: wkKey,
-      dayName: 'Cả tuần',
-      dateSub: 'Việc chung',
-      isGeneral: true,
-      isToday: false,
+      key: wkKey, dayName: 'Cả tuần', dateSub: 'Việc chung',
+      isGeneral: true, isToday: false,
       rows: forExport ? genRows : getRows(wkKey)
     });
   }
@@ -460,19 +739,19 @@ function buildWeekGroups(wkStart, forExport = false) {
     const dt = new Date(wkStart); dt.setDate(dt.getDate() + i);
     const dk = dateKey(dt);
     const filled = (db.days[dk] || []).filter(hasContent);
+    if (forExport && !includeEmptyDays && !filled.length) continue;
     groups.push({
-      key: dk,
-      dayName: DAY_NAMES[dt.getDay()],
-      dateSub: fmtShort(dt),
-      isGeneral: false,
-      isToday: dk === todayStr,
-      rows: forExport ? (filled.length ? filled : [{ c: ['—','','','','','',''], done: false, urgent: false, placeholder: true }]) : getRows(dk)
+      key: dk, dayName: DAY_NAMES[dt.getDay()], dateSub: fmtShort(dt),
+      isGeneral: false, isToday: dk === todayStr,
+      rows: forExport
+        ? (filled.length ? filled : [{ c: ['—','','','','','',''], done: false, bold: false, italic: false, color: '#94a3b8', bg: '', placeholder: true }])
+        : getRows(dk)
     });
   }
   return groups;
 }
 
-// --- RENDER UNIFIED WEEK TABLE ---
+// --- RENDER UNIFIED WEEK TABLE WITH RICH FORMATTING TOOLBAR ---
 function renderWeeks() {
   renderHeader();
   const root = document.getElementById('weeksView');
@@ -494,8 +773,7 @@ function renderWeeks() {
     head.className = 'week-head';
     const titleWrap = document.createElement('div');
     titleWrap.className = 'week-title-wrap';
-    const dot = document.createElement('span');
-    dot.className = 'week-dot'; dot.style.background = WEEK_COLORS[wi % WEEK_COLORS.length];
+    const bar = document.createElement('span'); bar.className = 'week-accent-bar';
     const wInput = document.createElement('input');
     wInput.type = 'text'; wInput.className = 'week-name-input';
     wInput.value = getWeekMetaTitle(wkKey, wi);
@@ -504,16 +782,17 @@ function renderWeeks() {
     const rangeSpan = document.createElement('span');
     rangeSpan.className = 'week-range-text';
     rangeSpan.textContent = `Từ ngày ${fmtVN(wkStart)} đến ngày ${fmtVN(wkEnd)}`;
-    titleWrap.append(dot, wInput, rangeSpan);
+    titleWrap.append(bar, wInput, rangeSpan);
 
     const actions = document.createElement('div');
     actions.className = 'week-actions';
-    const bPng = document.createElement('button'); bPng.type = 'button'; bPng.className = 'mini-btn primary'; bPng.textContent = '🖼️ Ảnh gửi Zalo';
-    bPng.onclick = () => exportWeekPng(wkStart, wi);
+    const curWi = wi;
+    const bPng = document.createElement('button'); bPng.type = 'button'; bPng.className = 'mini-btn primary'; bPng.textContent = '🖼️ Xem & Xuất ảnh Zalo';
+    bPng.onclick = () => openPngModal(wkStart, curWi);
     const bWord = document.createElement('button'); bWord.type = 'button'; bWord.className = 'mini-btn'; bWord.textContent = '📝 Xuất Word';
-    bWord.onclick = () => exportWeekDocx(wkStart, wi);
+    bWord.onclick = () => exportWeekDocx(wkStart, curWi);
     const bPrint = document.createElement('button'); bPrint.type = 'button'; bPrint.className = 'mini-btn'; bPrint.textContent = '🖨️ In / PDF';
-    bPrint.onclick = () => printWeek(wkStart, wi);
+    bPrint.onclick = () => printWeek(wkStart, curWi);
     const bCopy = document.createElement('button'); bCopy.type = 'button'; bCopy.className = 'mini-btn'; bCopy.textContent = '📋 Chép tuần sau';
     bCopy.onclick = () => copyWeekToNext(wkStart);
     actions.append(bPng, bWord, bPrint, bCopy);
@@ -521,32 +800,30 @@ function renderWeeks() {
     head.append(titleWrap, actions);
     card.appendChild(head);
 
-    // Unified 9-Column Table: THỨ / NGÀY | STT | 7 content columns
     const scrollWrap = document.createElement('div');
     scrollWrap.className = 'week-scroll';
     const tbl = document.createElement('table');
     tbl.className = 'lct-table';
     tbl.innerHTML = `<colgroup>
-      <col style="width:108px"><col style="width:42px"><col style="width:24%"><col style="width:10.5%">
-      <col style="width:10.5%"><col style="width:11.5%"><col style="width:12%"><col style="width:12%"><col style="width:9.5%">
+      <col style="width:110px"><col style="width:42px"><col style="width:26%"><col style="width:10%">
+      <col style="width:10%"><col style="width:11%"><col style="width:11.5%"><col style="width:11.5%"><col style="width:9.5%">
     </colgroup>
     <thead><tr>
       <th>Thứ / Ngày</th><th>STT</th>${COL_HEADERS.map(h => `<th>${h}</th>`).join('')}
     </tr></thead>`;
 
     const tbody = document.createElement('tbody');
-    const groups = buildWeekGroups(wkStart, false);
+    const groups = buildWeekGroups(wkStart, false, true);
     let weekStt = 1;
 
     groups.forEach(grp => {
-      // Filter visible rows within this day group
       const visibleIndices = [];
       grp.rows.forEach((rowObj, ri) => {
         const dayStr = `${grp.dayName} ${grp.dateSub}`.toLocaleLowerCase('vi');
         const matchQ = !q || rowObj.c.some(v => String(v||'').toLocaleLowerCase('vi').includes(q)) || dayStr.includes(q);
         const matchF = activeFilter === 'all'
           || (activeFilter === 'pending' && hasContent(rowObj) && !rowObj.done)
-          || (activeFilter === 'urgent' && hasContent(rowObj) && rowObj.urgent);
+          || (activeFilter === 'colored' && hasContent(rowObj) && isStyledRow(rowObj));
         if (matchQ && matchF) visibleIndices.push(ri);
       });
       if (!visibleIndices.length && (q || activeFilter !== 'all')) return;
@@ -562,9 +839,17 @@ function renderWeeks() {
           if (grp.isToday) tr.id = 'todayRow';
         }
         if (rowObj.done) tr.classList.add('row-done');
-        if (rowObj.urgent) tr.classList.add('row-urgent');
+        if (rowObj.bold) tr.classList.add('fmt-bold');
+        if (rowObj.italic) tr.classList.add('fmt-italic');
 
-        // Column 1: THỨ / NGÀY (merged vertically across all rows of this day!)
+        // Apply row highlight bg in Light mode (subtle tint in Dark mode)
+        const applyRowBg = (td) => {
+          if (rowObj.bg) {
+            td.style.background = db.theme === 'dark' ? 'rgba(212,168,79,0.12)' : rowObj.bg;
+          }
+        };
+
+        // Column 1: THỨ / NGÀY
         if (vIdx === 0) {
           const tdDay = document.createElement('td');
           tdDay.className = 'day-col' + (grp.isGeneral ? ' is-general' : '') + (grp.isToday ? ' is-today' : '');
@@ -577,7 +862,6 @@ function renderWeeks() {
           const ds = document.createElement('div'); ds.className = 'day-date-txt'; ds.textContent = grp.dateSub;
           const addBtn = document.createElement('button');
           addBtn.type = 'button'; addBtn.className = 'add-day-row-btn'; addBtn.textContent = '+ Thêm';
-          addBtn.title = `Thêm công việc cho ${grp.dayName} (${grp.dateSub})`;
           addBtn.onclick = () => {
             const list = getRows(grp.key);
             list.push(emptyRow());
@@ -590,19 +874,23 @@ function renderWeeks() {
         // Column 2: STT
         const tdStt = document.createElement('td');
         tdStt.className = 'stt-col';
-        if (hasContent(rowObj)) {
-          tdStt.textContent = String(weekStt++);
-        } else {
-          tdStt.textContent = '·';
-        }
+        tdStt.textContent = hasContent(rowObj) ? String(weekStt++) : '·';
+        applyRowBg(tdStt);
         tr.appendChild(tdStt);
+
+        // Effective text color for inputs (keep crisp readable in Dark Mode when black)
+        const txtCol = (db.theme === 'dark' && (!rowObj.color || rowObj.color === '#111827'))
+          ? '#f1f5f9'
+          : (rowObj.color || '#111827');
 
         // Columns 3..9
         rowObj.c.forEach((val, ci) => {
           const td = document.createElement('td');
+          applyRowBg(td);
           const inp = document.createElement(ci === 0 ? 'textarea' : 'input');
           if (ci !== 0) { inp.type = 'text'; inp.className = 'cell-in'; }
           inp.value = val || '';
+          inp.style.color = txtCol;
           inp.placeholder = ci === 0 ? 'Nhập nội dung công việc…' : (ci === 1 ? (grp.isGeneral ? 'Cả tuần' : grp.dateSub) : '');
           inp.addEventListener('input', () => {
             const list = getRows(grp.key);
@@ -612,35 +900,67 @@ function renderWeeks() {
           });
           td.appendChild(inp);
 
+          // Rich Formatting Toolbar under Content cell
           if (ci === 0) {
-            const tools = document.createElement('div');
-            tools.className = 'row-tools';
-            const bDone = document.createElement('button'); bDone.type = 'button';
-            bDone.textContent = rowObj.done ? '✓ Xong' : '○ Xong';
-            if (rowObj.done) bDone.classList.add('is-done');
-            bDone.onclick = () => {
-              const list = getRows(grp.key); list[ri].done = !list[ri].done;
-              db.days[grp.key] = list; saveDB(); renderWeeks();
-            };
+            const barEl = document.createElement('div');
+            barEl.className = 'row-fmt-bar';
 
-            const bUrg = document.createElement('button'); bUrg.type = 'button';
-            bUrg.textContent = rowObj.urgent ? '🔴 Chữ đỏ' : '⚪ Chữ đỏ';
-            if (rowObj.urgent) bUrg.classList.add('is-urgent');
-            bUrg.onclick = () => {
-              const list = getRows(grp.key); list[ri].urgent = !list[ri].urgent;
-              db.days[grp.key] = list; saveDB(); renderWeeks();
-            };
+            // Bold (B)
+            const bBold = document.createElement('button');
+            bBold.type = 'button'; bBold.className = 'fmt-btn' + (rowObj.bold ? ' active' : '');
+            bBold.innerHTML = '<strong>B</strong>'; bBold.title = 'In đậm dòng này';
+            bBold.onclick = () => { const l = getRows(grp.key); l[ri].bold = !l[ri].bold; db.days[grp.key] = l; saveDB(); renderWeeks(); };
 
-            const bDel = document.createElement('button'); bDel.type = 'button';
-            bDel.textContent = '✕ Xóa';
+            // Italic (I)
+            const bItal = document.createElement('button');
+            bItal.type = 'button'; bItal.className = 'fmt-btn' + (rowObj.italic ? ' active' : '');
+            bItal.innerHTML = '<em>I</em>'; bItal.title = 'In nghiêng dòng này';
+            bItal.onclick = () => { const l = getRows(grp.key); l[ri].italic = !l[ri].italic; db.days[grp.key] = l; saveDB(); renderWeeks(); };
+
+            barEl.append(bBold, bItal);
+
+            // Text color swatches
+            const sep1 = document.createElement('span'); sep1.className = 'fmt-sep'; barEl.appendChild(sep1);
+            TEXT_COLORS.forEach(tc => {
+              const dot = document.createElement('button');
+              dot.type = 'button';
+              dot.className = 'swatch-dot' + ((rowObj.color || '#111827') === tc.id ? ' active' : '');
+              dot.style.background = tc.id;
+              dot.title = 'Màu chữ: ' + tc.name;
+              dot.onclick = () => { const l = getRows(grp.key); l[ri].color = tc.id; db.days[grp.key] = l; saveDB(); renderWeeks(); };
+              barEl.appendChild(dot);
+            });
+
+            // Row background highlight swatches
+            const sep2 = document.createElement('span'); sep2.className = 'fmt-sep'; barEl.appendChild(sep2);
+            ROW_BGS.forEach(bg => {
+              const dot = document.createElement('button');
+              dot.type = 'button';
+              dot.className = 'bg-dot' + ((rowObj.bg || '') === bg.id ? ' active' : '');
+              dot.style.background = bg.id || '#ffffff';
+              if (!bg.id) dot.textContent = '∅';
+              dot.title = 'Tô nền dòng: ' + bg.name;
+              dot.onclick = () => { const l = getRows(grp.key); l[ri].bg = bg.id; db.days[grp.key] = l; saveDB(); renderWeeks(); };
+              barEl.appendChild(dot);
+            });
+
+            // Done & Delete
+            const sep3 = document.createElement('span'); sep3.className = 'fmt-sep'; barEl.appendChild(sep3);
+            const bDone = document.createElement('button');
+            bDone.type = 'button'; bDone.className = 'fmt-btn' + (rowObj.done ? ' done-on' : '');
+            bDone.textContent = rowObj.done ? '✓' : '○'; bDone.title = 'Đánh dấu hoàn thành';
+            bDone.onclick = () => { const l = getRows(grp.key); l[ri].done = !l[ri].done; db.days[grp.key] = l; saveDB(); renderWeeks(); };
+
+            const bDel = document.createElement('button');
+            bDel.type = 'button'; bDel.className = 'fmt-btn'; bDel.textContent = '✕'; bDel.title = 'Xóa dòng này';
             bDel.onclick = () => {
-              const list = getRows(grp.key);
-              if (list.length > 1) list.splice(ri, 1);
-              else list[0] = emptyRow();
-              db.days[grp.key] = list; saveDB(); renderWeeks();
+              const l = getRows(grp.key);
+              if (l.length > 1) l.splice(ri, 1); else l[0] = emptyRow();
+              db.days[grp.key] = l; saveDB(); renderWeeks();
             };
-            tools.append(bDone, bUrg, bDel);
-            td.appendChild(tools);
+
+            barEl.append(bDone, bDel);
+            td.appendChild(barEl);
           }
           tr.appendChild(td);
         });
@@ -702,18 +1022,18 @@ function renderStats() {
   const root = document.getElementById('statsView');
   root.replaceChildren();
   const y = currentMonth.getFullYear(), m = currentMonth.getMonth();
-  let total = 0, done = 0, urgent = 0;
+  let total = 0, done = 0, highlighted = 0;
   for (let cur = new Date(y, m, 1); cur.getMonth() === m; cur.setDate(cur.getDate() + 1)) {
     const items = (db.days[dateKey(cur)] || []).filter(hasContent);
     total += items.length;
     done += items.filter(x => x.done).length;
-    urgent += items.filter(x => x.urgent).length;
+    highlighted += items.filter(isStyledRow).length;
   }
   root.innerHTML = `
     <div class="stats-cards">
       <div class="stat-card"><strong>${total}</strong><span>Công việc theo ngày (T${m+1}/${y})</span></div>
       <div class="stat-card"><strong style="color:var(--success)">${done}</strong><span>Đã hoàn thành</span></div>
-      <div class="stat-card"><strong style="color:var(--danger)">${urgent}</strong><span>Việc quan trọng / chữ đỏ</span></div>
+      <div class="stat-card"><strong style="color:var(--danger)">${highlighted}</strong><span>Việc nổi bật (tô màu / đậm)</span></div>
     </div>
   `;
 }
@@ -727,7 +1047,7 @@ function copyWeekToNext(wkStart) {
     if (!src.length) return;
     count += src.length;
     const dst = (db.days[dstK] || []).filter(hasContent);
-    db.days[dstK] = dst.concat(src.map(x => ({ c: [...x.c], done: false, urgent: x.urgent })));
+    db.days[dstK] = dst.concat(src.map(x => ({ ...x, c: [...x.c], done: false })));
   };
   if (!confirm(`Sao chép toàn bộ công việc tuần này sang tuần sau (từ ${fmtVN(nextStart)})?`)) return;
   copyKey('W_' + dateKey(wkStart), 'W_' + dateKey(nextStart));
@@ -741,10 +1061,10 @@ function copyWeekToNext(wkStart) {
 }
 
 // --- SMART SHARE / DOWNLOAD (PC: auto download + clipboard copy; Mobile: native Share Sheet) ---
-async function shareOrDownload(blob, filename, mime, title) {
+async function shareOrDownload(blob, filename, mime, title, skipCopy = false) {
   const ua = navigator.userAgent || '';
   const isMobile = /Android|iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if (isMobile) {
+  if (isMobile && !skipCopy) {
     try {
       const file = new File([blob], filename, { type: mime });
       if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -754,7 +1074,7 @@ async function shareOrDownload(blob, filename, mime, title) {
     } catch(err) { if (err.name === 'AbortError') return; }
   }
   let copied = false;
-  if (mime === 'image/png' && navigator.clipboard && typeof ClipboardItem !== 'undefined') {
+  if (!skipCopy && mime === 'image/png' && navigator.clipboard && typeof ClipboardItem !== 'undefined') {
     try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]); copied = true; } catch(_) {}
   }
   const url = URL.createObjectURL(blob), a = document.createElement('a');
@@ -764,7 +1084,7 @@ async function shareOrDownload(blob, filename, mime, title) {
   else showToast('Đã tải tệp về thư mục Tải xuống (Downloads).');
 }
 
-// --- EXPORT PNG (Unified 9-column table with vertically merged THỨ / NGÀY for EVERY day in week) ---
+// --- LUXURY EXECUTIVE PNG GENERATOR (High-DPI 1920px, Rich Colors, Bold/Italic/Color/Highlight) ---
 function wrapLines(ctx, text, maxW) {
   const paras = String(text || '').split(/\r?\n/);
   const out = [];
@@ -774,146 +1094,343 @@ function wrapLines(ctx, text, maxW) {
     for (const w of words) {
       const test = line ? line + ' ' + w : w;
       if (ctx.measureText(test).width <= maxW) line = test;
-      else { if (line) out.push(line); line = w; }
+      else {
+        if (line) out.push(line);
+        if (ctx.measureText(w).width > maxW) {
+          let chunk = '';
+          for (const ch of w) {
+            if (ctx.measureText(chunk + ch).width > maxW) { out.push(chunk); chunk = ch; }
+            else chunk += ch;
+          }
+          line = chunk;
+        } else line = w;
+      }
     }
     if (line) out.push(line);
   }
   return out.length ? out : [''];
 }
 
-async function exportWeekPng(wkStart, wi) {
+function rRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+function buildFont(bold, italic, sizePx, family = '"Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif') {
+  return `${italic ? 'italic ' : ''}${bold ? '700 ' : '500 '}${sizePx}px ${family}`;
+}
+
+async function generateLuxuryPngBlob(wkStart, wi, includeEmptyDays = true) {
+  const th = EXPORT_THEMES[db.exportTheme] || EXPORT_THEMES.navyGold;
   const wkEnd = new Date(wkStart); wkEnd.setDate(wkEnd.getDate() + (db.daysPerWeek === 7 ? 6 : 5));
   const wkKey = 'W_' + dateKey(wkStart);
-  const wkTitle = `${getWeekMetaTitle(wkKey, wi).toUpperCase()} - NĂM HỌC ${db.schoolYear}`;
+  const unitName = (db.unitName || '').trim().toUpperCase();
+  const wkTitle = `LỊCH CÔNG TÁC ${getWeekMetaTitle(wkKey, wi).toUpperCase()} — NĂM HỌC ${db.schoolYear}`;
   const wkRange = `Từ ngày ${fmtVN(wkStart)} đến ngày ${fmtVN(wkEnd)}`;
-  const groups = buildWeekGroups(wkStart, true);
+  const groups = buildWeekGroups(wkStart, true, includeEmptyDays);
 
-  const W = 1760, padX = 28, padTop = 26, titleH = 68, thH = 54;
-  // 9 cols: THỨ/NGÀY | STT | NỘI DUNG | THỜI GIAN | CHỈ ĐẠO | PHỤ TRÁCH | PHỐI HỢP | SẢN PHẨM | ĐÁNH GIÁ
-  const colW = [132, 48, 434, 150, 150, 165, 195, 200, 230]; // sum = 1704
+  const W = 1920, outerPad = 42, cardPad = 0;
+  const cardX = outerPad, cardW = W - outerPad * 2; // 1836
+  const bannerH = unitName ? 176 : 148;
+  const thH = 62, footH = 54;
+  // 9 columns sum = 1836
+  const colW = [152, 54, 476, 158, 166, 184, 212, 214, 220];
+  const lineH = 27, cellPadY = 14, cellPadX = 12;
+
   const mC = document.createElement('canvas').getContext('2d');
-  mC.font = '18px "Times New Roman",serif';
-
   let stt = 1;
   const measuredGroups = groups.map(grp => {
     const mRows = grp.rows.map(r => {
       const sttTxt = r.placeholder ? '' : String(stt++);
       const vals = [sttTxt, ...r.c];
-      const wrapped = vals.map((txt, ci) => wrapLines(mC, txt, colW[ci + 1] - 14));
+      const wrapped = vals.map((txt, ci) => {
+        const isBold = ci === 0 ? true : Boolean(r.bold);
+        const isItal = ci === 0 ? false : Boolean(r.italic);
+        mC.font = buildFont(isBold, isItal, 19);
+        return wrapLines(mC, txt, colW[ci + 1] - cellPadX * 2);
+      });
       const maxL = Math.max(1, ...wrapped.map(a => a.length));
-      const h = Math.max(r.placeholder ? 44 : 38, maxL * 23 + 14);
-      return { wrapped, urgent: r.urgent, placeholder: r.placeholder, h };
+      const h = Math.max(r.placeholder ? 50 : 48, maxL * lineH + cellPadY * 2);
+      return { wrapped, row: r, h };
     });
-    const totalH = Math.max(54, mRows.reduce((s, x) => s + x.h, 0));
+    const totalH = Math.max(66, mRows.reduce((s, x) => s + x.h, 0));
     if (mRows.length === 1 && mRows[0].h < totalH) mRows[0].h = totalH;
     return { ...grp, mRows, totalH };
   });
 
-  const H = padTop + titleH + thH + measuredGroups.reduce((s, g) => s + g.totalH, 0) + 34;
+  const bodyH = measuredGroups.reduce((s, g) => s + g.totalH, 0);
+  const cardH = bannerH + thH + bodyH + footH;
+  const H = outerPad * 2 + cardH;
+
   const canvas = document.createElement('canvas');
   canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext('2d');
 
-  ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
-  ctx.fillStyle = '#000000'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
-  ctx.font = 'bold 26px "Times New Roman",serif';
-  ctx.fillText(wkTitle, W / 2, padTop);
-  ctx.font = '20px "Times New Roman",serif';
-  ctx.fillText(wkRange, W / 2, padTop + 34);
+  // 1. Studio warm backdrop
+  ctx.fillStyle = th.canvasBg;
+  ctx.fillRect(0, 0, W, H);
 
-  let cy = padTop + titleH;
+  // 2. Elevated Rounded White Card with soft shadow
+  ctx.save();
+  ctx.shadowColor = 'rgba(10,25,48,0.16)';
+  ctx.shadowBlur = 32;
+  ctx.shadowOffsetY = 12;
+  rRect(ctx, cardX, outerPad, cardW, cardH, 26);
+  ctx.fillStyle = '#ffffff';
+  ctx.fill();
+  ctx.restore();
+
+  // Clip all card contents cleanly inside rounded corners
+  ctx.save();
+  rRect(ctx, cardX, outerPad, cardW, cardH, 26);
+  ctx.clip();
+
+  // 3. Executive Gradient Header Banner
+  const by = outerPad;
+  const grad = ctx.createLinearGradient(cardX, by, cardX + cardW, by + bannerH);
+  grad.addColorStop(0, th.grad1);
+  grad.addColorStop(0.6, th.grad2);
+  grad.addColorStop(1, th.grad1);
+  ctx.fillStyle = grad;
+  ctx.fillRect(cardX, by, cardW, bannerH);
+
+  // Subtle decorative luxury sheen circles in banner
+  ctx.save();
+  ctx.fillStyle = 'rgba(255,255,255,0.05)';
+  ctx.beginPath(); ctx.arc(cardX + 120, by + 10, 180, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cardX + cardW - 140, by + bannerH + 20, 210, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+
+  // Gold accent bar along bottom of banner
+  const gBar = ctx.createLinearGradient(cardX, 0, cardX + cardW, 0);
+  gBar.addColorStop(0, th.accent); gBar.addColorStop(0.5, th.accentLight); gBar.addColorStop(1, th.accent);
+  ctx.fillStyle = gBar;
+  ctx.fillRect(cardX, by + bannerH - 5, cardW, 5);
+
+  // Banner Typography
+  ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+  let ty = by + 22;
+  if (unitName) {
+    ctx.fillStyle = th.accentLight;
+    ctx.font = buildFont(700, false, 19);
+    ctx.fillText(unitName, W / 2, ty);
+    ty += 30;
+  }
+  ctx.fillStyle = '#ffffff';
+  ctx.font = buildFont(800, false, 34);
+  ctx.fillText(wkTitle, W / 2, ty);
+  ty += 48;
+
+  // Date range pill inside banner
+  ctx.font = buildFont(600, false, 20);
+  const pillW = ctx.measureText(wkRange).width + 48;
+  rRect(ctx, W / 2 - pillW / 2, ty, pillW, 38, 19);
+  ctx.fillStyle = 'rgba(255,255,255,0.14)'; ctx.fill();
+  ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 1.2; ctx.stroke();
+  ctx.fillStyle = '#ffffff';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(wkRange, W / 2, ty + 19);
+
+  // 4. Colored Table Header Row
+  let cy = by + bannerH;
+  ctx.fillStyle = th.thBg;
+  ctx.fillRect(cardX, cy, cardW, thH);
   const heads = ['THỨ / NGÀY', 'STT', ...COL_HEADERS.map(h => h.toUpperCase())];
-  let cx = padX;
-  ctx.font = 'bold 15px "Times New Roman",serif';
+  let cx = cardX;
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.font = buildFont(700, false, 15.5);
   heads.forEach((h, i) => {
-    ctx.fillStyle = '#f4f6f9'; ctx.fillRect(cx, cy, colW[i], thH);
-    ctx.strokeStyle = '#000000'; ctx.lineWidth = 1; ctx.strokeRect(cx, cy, colW[i], thH);
-    ctx.fillStyle = '#000000';
-    const ls = wrapLines(ctx, h, colW[i] - 10);
-    ls.forEach((ln, li) => ctx.fillText(ln, cx + colW[i]/2, cy + (thH - ls.length*18)/2 + li*18 + 9));
+    if (i > 0) {
+      ctx.strokeStyle = 'rgba(255,255,255,0.20)'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy + thH); ctx.stroke();
+    }
+    ctx.fillStyle = '#ffffff';
+    const ls = wrapLines(ctx, h, colW[i] - 12);
+    const bh = ls.length * 19;
+    ls.forEach((ln, li) => ctx.fillText(ln, cx + colW[i] / 2, cy + (thH - bh) / 2 + li * 19 + 9.5));
     cx += colW[i];
   });
   cy += thH;
 
-  measuredGroups.forEach(grp => {
+  // 5. Data Rows Grouped by Day
+  let globalRowIdx = 0;
+  measuredGroups.forEach((grp, gIdx) => {
     const gy = cy;
-    // Merged THỨ / NGÀY cell
-    ctx.fillStyle = grp.isGeneral ? '#fff8eb' : '#fafafa';
-    ctx.fillRect(padX, gy, colW[0], grp.totalH);
-    ctx.strokeStyle = '#000000'; ctx.lineWidth = 1;
-    ctx.strokeRect(padX, gy, colW[0], grp.totalH);
-    ctx.fillStyle = '#000000'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.font = 'bold 18px "Times New Roman",serif';
-    ctx.fillText(grp.dayName, padX + colW[0]/2, gy + grp.totalH/2 - 11);
-    ctx.font = '16px "Times New Roman",serif';
-    ctx.fillText(grp.dateSub, padX + colW[0]/2, gy + grp.totalH/2 + 12);
+    // Day column cell (vertically merged)
+    ctx.fillStyle = grp.isGeneral ? th.genBg : th.dayBg;
+    ctx.fillRect(cardX, gy, colW[0], grp.totalH);
 
-    // Sub-rows for this day
+    // Tasteful left vertical color accent stripe
+    ctx.fillStyle = grp.isGeneral ? th.genBar : th.dayBar;
+    ctx.fillRect(cardX, gy, 6, grp.totalH);
+
+    // Day name & date text
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = grp.isGeneral ? '#8a5a00' : th.grad1;
+    ctx.font = buildFont(700, false, 19);
+    ctx.fillText(grp.dayName, cardX + colW[0] / 2 + 2, gy + grp.totalH / 2 - 12);
+
+    ctx.fillStyle = grp.isGeneral ? '#a16207' : '#475569';
+    ctx.font = buildFont(600, false, 16);
+    ctx.fillText(grp.dateSub, cardX + colW[0] / 2 + 2, gy + grp.totalH / 2 + 13);
+
+    // Render sub-rows
     let ry = gy;
-    grp.mRows.forEach(mr => {
-      let x = padX + colW[0];
+    grp.mRows.forEach((mr, rIdx) => {
+      const r = mr.row;
+      // Row background: custom highlight OR subtle zebra
+      const fillBg = r.bg ? r.bg : (r.placeholder ? '#fafafa' : (globalRowIdx % 2 === 1 ? th.zebra : '#ffffff'));
+      ctx.fillStyle = fillBg;
+      ctx.fillRect(cardX + colW[0], ry, cardW - colW[0], mr.h);
+
+      let x = cardX + colW[0];
       mr.wrapped.forEach((ls, ci) => {
         const w = colW[ci + 1];
-        ctx.strokeStyle = '#000000'; ctx.strokeRect(x, ry, w, mr.h);
-        ctx.fillStyle = mr.placeholder ? '#94a3b8' : (mr.urgent ? '#c00000' : '#000000');
-        ctx.font = '18px "Times New Roman",serif';
-        ctx.textAlign = (ci === 1 && !mr.placeholder) ? 'left' : 'center';
+        // Vertical grid border
+        ctx.strokeStyle = th.border; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(x, ry); ctx.lineTo(x, ry + mr.h); ctx.stroke();
+
+        // Text styling: bold, italic, custom color
+        const isStt = ci === 0;
+        const isContent = ci === 1;
+        const isBold = isStt ? true : Boolean(r.bold);
+        const isItal = isStt ? false : Boolean(r.italic);
+        ctx.font = buildFont(isBold, isItal, 19);
+        ctx.fillStyle = r.placeholder ? '#94a3b8' : (isStt ? '#475569' : (r.color || '#111827'));
+        ctx.textAlign = (isContent && !r.placeholder) ? 'left' : 'center';
         ctx.textBaseline = 'top';
-        const blockH = ls.length * 22;
-        const startY = ry + (mr.h - blockH) / 2;
+
+        const blockH = ls.length * lineH;
+        const startY = ry + (mr.h - blockH) / 2 + 2;
         ls.forEach((ln, li) => {
-          ctx.fillText(ln, (ci === 1 && !mr.placeholder) ? x + 8 : x + w / 2, startY + li * 22);
+          const tx = (isContent && !r.placeholder) ? (x + cellPadX) : (x + w / 2);
+          ctx.fillText(ln, tx, startY + li * lineH);
         });
         x += w;
       });
+
+      // Row horizontal hairline divider
+      if (rIdx > 0) {
+        ctx.strokeStyle = th.border; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(cardX + colW[0], ry); ctx.lineTo(cardX + cardW, ry); ctx.stroke();
+      }
       ry += mr.h;
+      globalRowIdx++;
     });
+
+    // Stronger group divider at top of each day
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(cardX, gy); ctx.lineTo(cardX + cardW, gy); ctx.stroke();
+
     cy += grp.totalH;
   });
 
+  // Bottom border of table
+  ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(cardX, cy); ctx.lineTo(cardX + cardW, cy); ctx.stroke();
+
+  // 6. Executive Footer Bar
+  ctx.fillStyle = th.dayBg;
+  ctx.fillRect(cardX, cy, cardW, footH);
+  ctx.fillStyle = '#475569';
+  ctx.font = buildFont(600, true, 16);
+  ctx.textBaseline = 'middle';
+  ctx.textAlign = 'left';
+  ctx.fillText(unitName ? `${unitName} · Lịch Công Tác Tuần` : 'Lịch Công Tác Tuần – Luxury Pro', cardX + 24, cy + footH / 2);
+  ctx.textAlign = 'right';
+  ctx.font = buildFont(500, false, 16);
+  ctx.fillText(`Cập nhật: ${fmtVN(new Date())}`, cardX + cardW - 24, cy + footH / 2);
+
+  ctx.restore(); // end rounded clip
+
+  // Crisp subtle outer rim around card
+  rRect(ctx, cardX, outerPad, cardW, cardH, 26);
+  ctx.strokeStyle = 'rgba(14,36,68,0.16)'; ctx.lineWidth = 1.5; ctx.stroke();
+
   const blob = await new Promise(res => canvas.toBlob(res, 'image/png', 1));
-  if (blob) await shareOrDownload(blob, `Lich_cong_tac_${dateKey(wkStart)}.png`, 'image/png', wkTitle);
+  return { blob, title: wkTitle, filename: `Lich_cong_tac_${dateKey(wkStart)}.png` };
 }
 
-// --- PRINT / PDF (Unified 9-column table with rowspan per day) ---
+// --- PNG Preview Modal Flow ---
+async function openPngModal(wkStart, wi) {
+  previewCtx = { wkStart, wi, blob: null, filename: '', title: '' };
+  document.getElementById('pngModal').classList.remove('hidden');
+  renderThemeChips('modalThemeBar');
+  await updatePngModalPreview();
+}
+
+async function updatePngModalPreview() {
+  if (!previewCtx.wkStart) return;
+  const showEmpty = document.getElementById('pngShowEmptyDays').checked;
+  const res = await generateLuxuryPngBlob(previewCtx.wkStart, previewCtx.wi, showEmpty);
+  if (!res.blob) return;
+  previewCtx.blob = res.blob;
+  previewCtx.filename = res.filename;
+  previewCtx.title = res.title;
+  document.getElementById('pngModalTitle').textContent = '🖼️ Xem trước — ' + res.title;
+  const img = document.getElementById('pngPreviewImg');
+  if (img.dataset.url) URL.revokeObjectURL(img.dataset.url);
+  const url = URL.createObjectURL(res.blob);
+  img.dataset.url = url;
+  img.src = url;
+}
+
+document.getElementById('pngShowEmptyDays').addEventListener('change', updatePngModalPreview);
+document.getElementById('pngModalClose').onclick = () => document.getElementById('pngModal').classList.add('hidden');
+document.getElementById('pngModal').addEventListener('click', e => { if (e.target.id === 'pngModal') e.currentTarget.classList.add('hidden'); });
+document.getElementById('pngShareCopyBtn').onclick = async () => {
+  if (previewCtx.blob) await shareOrDownload(previewCtx.blob, previewCtx.filename, 'image/png', previewCtx.title, false);
+};
+document.getElementById('pngDownloadOnlyBtn').onclick = async () => {
+  if (previewCtx.blob) await shareOrDownload(previewCtx.blob, previewCtx.filename, 'image/png', previewCtx.title, true);
+};
+
+// --- PRINT / PDF (Styled with Chosen Theme + Bold/Italic/Color/Highlight) ---
 function printWeek(wkStart, wi) {
+  const th = EXPORT_THEMES[db.exportTheme] || EXPORT_THEMES.navyGold;
   const wkEnd = new Date(wkStart); wkEnd.setDate(wkEnd.getDate() + (db.daysPerWeek === 7 ? 6 : 5));
   const wkKey = 'W_' + dateKey(wkStart);
-  const wkTitle = `${getWeekMetaTitle(wkKey, wi).toUpperCase()} - NĂM HỌC ${db.schoolYear}`;
+  const wkTitle = `LỊCH CÔNG TÁC ${getWeekMetaTitle(wkKey, wi).toUpperCase()} — NĂM HỌC ${db.schoolYear}`;
   const wkRange = `Từ ngày ${fmtVN(wkStart)} đến ngày ${fmtVN(wkEnd)}`;
-  const groups = buildWeekGroups(wkStart, true);
+  const groups = buildWeekGroups(wkStart, true, true);
 
   let stt = 1, rowsHtml = '';
   groups.forEach(grp => {
     grp.rows.forEach((r, idx) => {
       const sttTxt = r.placeholder ? '' : String(stt++);
-      rowsHtml += `<tr class="${r.urgent ? 'p-urgent' : ''}">`;
+      const styleStr = `color:${r.placeholder ? '#94a3b8' : (r.color || '#111827')};font-weight:${r.bold ? 'bold' : 'normal'};font-style:${r.italic ? 'italic' : 'normal'};${r.bg ? 'background:' + r.bg + ';' : ''}`;
+      rowsHtml += `<tr>`;
       if (idx === 0) {
-        rowsHtml += `<td class="p-day" rowspan="${grp.rows.length}">${esc(grp.dayName)}<div style="font-weight:normal">${esc(grp.dateSub)}</div></td>`;
+        rowsHtml += `<td class="p-day" rowspan="${grp.rows.length}" style="background:${grp.isGeneral ? th.genBg : th.dayBg}">${esc(grp.dayName)}<div style="font-weight:normal">${esc(grp.dateSub)}</div></td>`;
       }
-      rowsHtml += `<td style="text-align:center">${sttTxt}</td>
-        <td style="white-space:pre-wrap;text-align:${r.placeholder ? 'center' : 'left'}">${esc(r.c[0])}</td>
-        <td style="text-align:center">${esc(r.c[1])}</td>
-        <td style="text-align:center">${esc(r.c[2])}</td>
-        <td style="text-align:center">${esc(r.c[3])}</td>
-        <td style="text-align:center">${esc(r.c[4])}</td>
-        <td style="text-align:center">${esc(r.c[5])}</td>
-        <td style="text-align:center">${esc(r.c[6])}</td>
+      rowsHtml += `<td style="text-align:center;font-weight:bold;${r.bg ? 'background:' + r.bg : ''}">${sttTxt}</td>
+        <td style="white-space:pre-wrap;text-align:${r.placeholder ? 'center' : 'left'};${styleStr}">${esc(r.c[0])}</td>
+        <td style="text-align:center;${styleStr}">${esc(r.c[1])}</td>
+        <td style="text-align:center;${styleStr}">${esc(r.c[2])}</td>
+        <td style="text-align:center;${styleStr}">${esc(r.c[3])}</td>
+        <td style="text-align:center;${styleStr}">${esc(r.c[4])}</td>
+        <td style="text-align:center;${styleStr}">${esc(r.c[5])}</td>
+        <td style="text-align:center;${styleStr}">${esc(r.c[6])}</td>
       </tr>`;
     });
   });
 
   const pr = document.getElementById('printRoot');
   pr.innerHTML = `<div class="print-paper">
-    <h2>${esc(wkTitle)}</h2>
+    ${db.unitName ? `<div class="p-unit">${esc(db.unitName)}</div>` : ''}
+    <h2 style="color:${th.grad1}">${esc(wkTitle)}</h2>
     <div class="p-range">${esc(wkRange)}</div>
     <table class="print-table">
       <colgroup>
         <col style="width:9%"><col style="width:3.5%"><col style="width:25.5%"><col style="width:9.5%">
         <col style="width:9.5%"><col style="width:10.5%"><col style="width:11%"><col style="width:11.5%"><col style="width:10%">
       </colgroup>
-      <thead><tr><th>THỨ / NGÀY</th><th>STT</th>${COL_HEADERS.map(h => `<th>${h.toUpperCase()}</th>`).join('')}</tr></thead>
+      <thead><tr><th style="background:${th.thBg}">THỨ / NGÀY</th><th style="background:${th.thBg}">STT</th>${COL_HEADERS.map(h => `<th style="background:${th.thBg}">${h.toUpperCase()}</th>`).join('')}</tr></thead>
       <tbody>${rowsHtml}</tbody>
     </table>
   </div>`;
@@ -922,8 +1439,9 @@ function printWeek(wkStart, wi) {
 }
 window.addEventListener('afterprint', () => document.getElementById('printRoot').classList.add('hidden'));
 
-// --- EXPORT WORD (.docx Open XML with vMerge per day, A4 Landscape) ---
+// --- EXPORT WORD (.docx Open XML preserving Theme + Bold/Italic/Color/Highlight) ---
 function xEsc(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function hexNoHash(c, fallback = '111827') { return String(c || fallback).replace('#', '').toUpperCase() || fallback; }
 function zipStored(files) {
   const enc = new TextEncoder(), parts = [], central = []; let offset = 0;
   const u16 = n => [n&255,(n>>>8)&255], u32 = n => [n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255];
@@ -942,43 +1460,53 @@ function zipStored(files) {
 }
 
 async function exportWeekDocx(wkStart, wi) {
+  const th = EXPORT_THEMES[db.exportTheme] || EXPORT_THEMES.navyGold;
   const wkEnd = new Date(wkStart); wkEnd.setDate(wkEnd.getDate() + (db.daysPerWeek === 7 ? 6 : 5));
   const wkKey = 'W_' + dateKey(wkStart);
-  const wkTitle = `${getWeekMetaTitle(wkKey, wi).toUpperCase()} - NĂM HỌC ${db.schoolYear}`;
+  const wkTitle = `LỊCH CÔNG TÁC ${getWeekMetaTitle(wkKey, wi).toUpperCase()} — NĂM HỌC ${db.schoolYear}`;
   const wkRange = `Từ ngày ${fmtVN(wkStart)} đến ngày ${fmtVN(wkEnd)}`;
-  const groups = buildWeekGroups(wkStart, true);
+  const groups = buildWeekGroups(wkStart, true, true);
 
-  // A4 Landscape content width = 15398 dxa
   const widths = [1320, 480, 4058, 1340, 1400, 1550, 1750, 1800, 1700];
-  const run = (txt, bold=false, sz=22, color='000000') =>
-    `<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="${sz}"/><w:color w:val="${color}"/>${bold?'<w:b/>':''}</w:rPr><w:t xml:space="preserve">${xEsc(txt)}</w:t></w:r>`;
-  const p = (txt, align='center', bold=false, sz=22, color='000000', after=20) =>
-    `<w:p><w:pPr><w:jc w:val="${align}"/><w:spacing w:after="${after}"/></w:pPr>${run(txt,bold,sz,color)}</w:p>`;
-  const tc = (txt, w, { align='center', bold=false, color='000000', shade='', vMerge='' } = {}) =>
-    `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${vMerge?`<w:vMerge w:val="${vMerge}"/>`:''}${shade?`<w:shd w:val="clear" w:fill="${shade}"/>`:''}<w:tcBorders><w:top w:val="single" w:sz="4"/><w:left w:val="single" w:sz="4"/><w:bottom w:val="single" w:sz="4"/><w:right w:val="single" w:sz="4"/></w:tcBorders><w:vAlign w:val="center"/></w:tcPr>${String(txt||'').split(/\r?\n/).map(l=>p(l,align,bold,22,color,20)).join('')}</w:tc>`;
+  const run = (txt, bold=false, italic=false, sz=22, color='111827') =>
+    `<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/><w:sz w:val="${sz}"/><w:color w:val="${color}"/>${bold?'<w:b/>':''}${italic?'<w:i/>':''}</w:rPr><w:t xml:space="preserve">${xEsc(txt)}</w:t></w:r>`;
+  const p = (txt, align='center', bold=false, italic=false, sz=22, color='111827', after=20) =>
+    `<w:p><w:pPr><w:jc w:val="${align}"/><w:spacing w:after="${after}"/></w:pPr>${run(txt,bold,italic,sz,color)}</w:p>`;
+  const tc = (txt, w, { align='center', bold=false, italic=false, color='111827', shade='', vMerge='' } = {}) =>
+    `<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${vMerge?`<w:vMerge w:val="${vMerge}"/>`:''}${shade?`<w:shd w:val="clear" w:fill="${shade}"/>`:''}<w:tcBorders><w:top w:val="single" w:sz="4" w:color="64748B"/><w:left w:val="single" w:sz="4" w:color="64748B"/><w:bottom w:val="single" w:sz="4" w:color="64748B"/><w:right w:val="single" w:sz="4" w:color="64748B"/></w:tcBorders><w:vAlign w:val="center"/></w:tcPr>${String(txt||'').split(/\r?\n/).map(l=>p(l,align,bold,italic,22,color,20)).join('')}</w:tc>`;
 
   let rowsXml = `<w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>` +
-    ['THỨ / NGÀY', 'STT', ...COL_HEADERS.map(h => h.toUpperCase())].map((h, i) => tc(h, widths[i], { bold: true, shade: 'F1F5F9' })).join('') + `</w:tr>`;
+    ['THỨ / NGÀY', 'STT', ...COL_HEADERS.map(h => h.toUpperCase())].map((h, i) => tc(h, widths[i], { bold: true, color: 'FFFFFF', shade: th.thHex })).join('') + `</w:tr>`;
 
   let stt = 1;
   groups.forEach(grp => {
     grp.rows.forEach((r, idx) => {
-      const col = r.urgent ? 'C00000' : '000000';
+      const col = r.placeholder ? '94A3B8' : hexNoHash(r.color, '111827');
+      const rowShade = r.bg ? hexNoHash(r.bg, '') : '';
       const sttTxt = r.placeholder ? '' : String(stt++);
+      const dayShade = grp.isGeneral ? th.genHex : th.dayHex;
       const dayCell = idx === 0
-        ? tc(`${grp.dayName}\n${grp.dateSub}`, widths[0], { bold: true, shade: grp.isGeneral ? 'FFF8EB' : 'FAFAFA', vMerge: 'restart' })
-        : tc('', widths[0], { shade: grp.isGeneral ? 'FFF8EB' : 'FAFAFA', vMerge: 'continue' });
+        ? tc(`${grp.dayName}\n${grp.dateSub}`, widths[0], { bold: true, color: hexNoHash(th.grad1), shade: dayShade, vMerge: 'restart' })
+        : tc('', widths[0], { shade: dayShade, vMerge: 'continue' });
       const vals = [sttTxt, ...r.c];
       rowsXml += `<w:tr><w:trPr><w:cantSplit/></w:trPr>${dayCell}` +
-        vals.map((v, ci) => tc(v, widths[ci + 1], { align: (ci === 1 && !r.placeholder) ? 'left' : 'center', color: col })).join('') + `</w:tr>`;
+        vals.map((v, ci) => tc(v, widths[ci + 1], {
+          align: (ci === 1 && !r.placeholder) ? 'left' : 'center',
+          bold: ci === 0 ? true : Boolean(r.bold),
+          italic: ci === 0 ? false : Boolean(r.italic),
+          color: ci === 0 ? '475569' : col,
+          shade: rowShade
+        })).join('') + `</w:tr>`;
     });
   });
 
+  const unitXml = db.unitName ? p(db.unitName.toUpperCase(), 'center', true, false, 24, hexNoHash(th.grad2), 30) : '';
   const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>
-${p(wkTitle,'center',true,28,'000000',40)}
-${p(wkRange,'center',false,24,'000000',140)}
-<w:tbl><w:tblPr><w:tblW w:w="15398" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="55" w:type="dxa"/><w:bottom w:w="55" w:type="dxa"/><w:left w:w="70" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr>
+${unitXml}
+${p(wkTitle,'center',true,false,28,hexNoHash(th.grad1),40)}
+${p(wkRange,'center',false,true,24,'334155',140)}
+<w:tbl><w:tblPr><w:tblW w:w="15398" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:left w:w="75" w:type="dxa"/><w:right w:w="75" w:type="dxa"/></w:tblCellMar></w:tblPr>
 <w:tblGrid>${widths.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>${rowsXml}</w:tbl>
 <w:sectPr><w:pgSz w:w="16838" w:h="11906" w:orient="landscape"/><w:pgMar w:top="720" w:bottom="720" w:left="720" w:right="720"/></w:sectPr>
 </w:body></w:document>`;
@@ -990,6 +1518,45 @@ ${p(wkRange,'center',false,24,'000000',140)}
   });
   await shareOrDownload(blob, `Lich_cong_tac_${dateKey(wkStart)}.docx`, 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', wkTitle);
 }
+
+// --- DESKTOP & MOBILE PWA INSTALL HANDLER ---
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  document.getElementById('installDesktopBtn').textContent = '💻 Cài logo ra Desktop ngay';
+});
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  document.getElementById('installDesktopBtn').textContent = '✓ Đã cài ứng dụng';
+  showToast('Đã cài đặt Lịch Công Tác kèm logo ra màn hình!');
+});
+
+document.getElementById('installDesktopBtn').onclick = async () => {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    const { outcome } = await deferredInstallPrompt.userChoice;
+    if (outcome === 'accepted') deferredInstallPrompt = null;
+    return;
+  }
+  const isLocalFile = location.protocol === 'file:';
+  const body = document.getElementById('installModalBody');
+  if (isLocalFile) {
+    body.innerHTML = `<p>Bạn đang mở file trực tiếp từ ổ cứng (<code>file://</code>). Để cài logo ra màn hình Desktop như phần mềm độc lập, hãy đưa thư mục lên <strong>Netlify</strong> hoặc <strong>GitHub Pages</strong> để có đường dẫn <code>https://...</code>, rồi mở bằng <strong>Chrome</strong> hoặc <strong>Edge</strong> và bấm lại nút này.</p>`;
+  } else {
+    body.innerHTML = `
+      <p><strong>Trên máy tính Windows (Chrome / Edge):</strong></p>
+      <ol style="padding-left:20px;margin:6px 0 12px">
+        <li>Nhìn góc phải thanh địa chỉ xem có biểu tượng <strong>màn hình có mũi tên đi xuống (Cài đặt)</strong> → bấm <strong>Cài đặt (Install)</strong>.</li>
+        <li>Hoặc bấm dấu <strong>3 chấm (⋮ / …)</strong> góc trên phải → <strong>Chrome:</strong> <em>Truyền, lưu và chia sẻ → Cài đặt trang dưới dạng ứng dụng</em> · <strong>Edge:</strong> <em>Ứng dụng → Cài đặt trang này dưới dạng ứng dụng</em>.</li>
+        <li>Tích chọn <strong>Tạo lối tắt trên màn hình nền (Create Desktop shortcut)</strong> → logo <strong>LCT PRO</strong> sẽ hiện ngay trên Desktop.</li>
+      </ol>
+      <p><strong>Trên iPhone / iPad (Safari):</strong> Chạm nút <strong>Chia sẻ (↑)</strong> → <strong>Thêm vào MH chính</strong> → <strong>Thêm</strong>.</p>
+    `;
+  }
+  document.getElementById('installModal').classList.remove('hidden');
+};
+document.getElementById('installModalClose').onclick = () => document.getElementById('installModal').classList.add('hidden');
+document.getElementById('installModal').addEventListener('click', e => { if (e.target.id === 'installModal') e.currentTarget.classList.add('hidden'); });
 
 // --- Navigation & Events ---
 function switchTab(t) {
@@ -1010,20 +1577,17 @@ document.getElementById('tabMonth').onclick = () => switchTab('month');
 document.getElementById('tabStats').onclick = () => switchTab('stats');
 document.getElementById('prevMonthBtn').onclick = () => { currentMonth.setMonth(currentMonth.getMonth() - 1); switchTab(activeTab); };
 document.getElementById('nextMonthBtn').onclick = () => { currentMonth.setMonth(currentMonth.getMonth() + 1); switchTab(activeTab); };
-document.getElementById('themeBtn').onclick = () => { db.theme = db.theme === 'dark' ? 'light' : 'dark'; applyTheme(); saveDB(); };
+document.getElementById('themeBtn').onclick = () => { db.theme = db.theme === 'dark' ? 'light' : 'dark'; applyTheme(); saveDB(); if (activeTab === 'week') renderWeeks(); };
 document.getElementById('drawerBtn').onclick = () => document.getElementById('toolsDrawer').classList.toggle('hidden');
 document.getElementById('schoolYearInput').addEventListener('input', e => { db.schoolYear = e.target.value; saveDB(); renderHeader(); });
+document.getElementById('unitNameInput').addEventListener('input', e => { db.unitName = e.target.value; saveDB(); renderHeader(); });
 
 document.querySelectorAll('[data-days]').forEach(btn => {
-  btn.onclick = () => {
-    db.daysPerWeek = Number(btn.dataset.days);
-    applyTheme(); saveDB();
-    if (activeTab === 'week') renderWeeks();
-  };
+  btn.onclick = () => { db.daysPerWeek = Number(btn.dataset.days); applyTheme(); saveDB(); if (activeTab === 'week') renderWeeks(); };
 });
 
 document.getElementById('loadSampleBtn').onclick = () => {
-  if (!confirm('Nạp thử 17 đầu việc của Tuần 12 (23/11 – 28/11/2026) đã phân cụ thể theo từng thứ để xem mẫu?')) return;
+  if (!confirm('Nạp thử 17 đầu việc của Tuần 12 (23/11 – 28/11/2026) đã định dạng mẫu đậm, nghiêng, màu chữ & tô nền?')) return;
   db.weekTitles['W_2026-11-23'] = 'TUẦN 12';
   for (const [k, rows] of Object.entries(SAMPLE_W12)) {
     db.days[k] = JSON.parse(JSON.stringify(rows));
@@ -1036,7 +1600,7 @@ document.getElementById('loadSampleBtn').onclick = () => {
     const el = document.querySelector('[data-day-key="W_2026-11-23"]');
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
-  showToast('Đã nạp mẫu Tuần 12 (23/11 – 28/11/2026) phân theo từng thứ!');
+  showToast('Đã nạp mẫu Tuần 12! Hãy bấm “🖼️ Xem & Xuất ảnh Zalo” để xem giao diện ảnh mới.');
 };
 
 document.getElementById('searchInput').addEventListener('input', e => {
@@ -1061,9 +1625,9 @@ document.getElementById('jumpTodayBtn').onclick = () => {
   requestAnimationFrame(() => document.getElementById('todayRow')?.scrollIntoView({ behavior: 'smooth', block: 'center' }));
 };
 
-// Backup / Restore JSON
+// Backup / Restore JSON (compatible with v4/v5)
 document.getElementById('backupBtn').onclick = async () => {
-  const blob = new Blob([JSON.stringify({ format: 'lct-truonghoc-v4', version: 2, exportedAt: new Date().toISOString(), db }, null, 2)], { type: 'application/json;charset=utf-8' });
+  const blob = new Blob([JSON.stringify({ format: 'lct-truonghoc-v4', version: 3, exportedAt: new Date().toISOString(), db }, null, 2)], { type: 'application/json;charset=utf-8' });
   await shareOrDownload(blob, `Sao_luu_lich_cong_tac_${dateKey(new Date())}.json`, 'application/json', 'Sao lưu Lịch Công Tác');
 };
 document.getElementById('restoreInput').addEventListener('change', async e => {
@@ -1072,7 +1636,12 @@ document.getElementById('restoreInput').addEventListener('change', async e => {
     const obj = JSON.parse(await f.text());
     if (obj.format !== 'lct-truonghoc-v4' || !obj.db) throw Error('File không đúng định dạng sao lưu.');
     if (!confirm('Khôi phục dữ liệu từ file sao lưu này?')) return;
-    db = obj.db; saveDB(); applyTheme(); switchTab('week');
+    const normDays = {};
+    for (const [k, list] of Object.entries(obj.db.days || {})) {
+      if (Array.isArray(list)) normDays[k] = list.map(normalizeRow);
+    }
+    db = { ...db, ...obj.db, days: normDays };
+    saveDB(); applyTheme(); switchTab('week');
     showToast('Đã khôi phục dữ liệu thành công!');
   } catch(err) { alert('Lỗi khôi phục: ' + err.message); }
   finally { e.target.value = ''; }
